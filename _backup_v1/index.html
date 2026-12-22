@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE Main Maths PYQ CBT · Neha Agrawal Top PYQs (2022–2024)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' },
+      startup: { typeset: false }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">NTA CBT</span>
+      <div>
+        <div>JEE Main Maths PYQ</div>
+        <div class="brand-sub">Neha Agrawal Top 643 PYQs (2022–2024)</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnContinueSession" class="btn btn-amber btn-sm hidden" title="Resume saved active session">Resume Session</button>
+      <button id="btnOpenAnalytics" class="btn btn-sm">Analytics &amp; Backup</button>
+      <button id="btnToggleInvertGlobal" class="btn btn-sm" title="Toggle Dark/Light Question Image Card">Dark Q-Cards: ON</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: Filter & Custom Test Builder -->
+  <main id="builderView" class="builder-container">
+    <section class="hero-stats" id="heroStats">
+      <div class="stat-card">
+        <div class="stat-label">Question Bank</div>
+        <div class="stat-value" id="statTotalQs">—</div>
+        <div class="stat-sub">Deduplicated 2022–2024 PYQs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Attempted</div>
+        <div class="stat-value" id="statAttempted">0</div>
+        <div class="stat-sub" id="statCoverage">0% bank coverage</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Overall Accuracy</div>
+        <div class="stat-value" id="statAccuracy">—</div>
+        <div class="stat-sub" id="statCorrectWrong">0 correct · 0 wrong</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Bookmarked</div>
+        <div class="stat-value" id="statBookmarked">0</div>
+        <div class="stat-sub">Saved for revision</div>
+      </div>
+    </section>
+
+    <div class="builder-grid">
+      <!-- Left: Chapter Selector & Search -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">1. Select Chapters &amp; Topics</div>
+            <div class="brand-sub" id="selectedChaptersSummary">All 20 chapters selected</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button id="btnSelectAllChapters" class="btn btn-sm">Select All</button>
+            <button id="btnClearChapters" class="btn btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <input id="searchInput" type="search" class="search-box" placeholder="Search PYQs by keyword (e.g. determinant, ellipse, differential, probability)..." />
+
+        <div class="preset-row">
+          <button class="pill" data-preset="ALGEBRA">Algebra (322)</button>
+          <button class="pill" data-preset="CALCULUS">Calculus (164)</button>
+          <button class="pill" data-preset="VECTORS_COORDINATE">Vectors &amp; 3D + Coordinate (157)</button>
+          <button class="pill" data-preset="HIGH_WEIGHTAGE">High-Weightage Mix</button>
+        </div>
+
+        <div id="chapterGrid" class="chapter-grid"></div>
+      </section>
+
+      <!-- Right: Mode, Filters & Launch -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">2. Configure Session</div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Mode</span>
+          <div class="mode-cards">
+            <button type="button" class="mode-card active" data-mode="practice">
+              <div class="mode-card-title">Practice Mode</div>
+              <div class="mode-card-desc">Instant answer check, untimed study, video solution anytime.</div>
+            </button>
+            <button type="button" class="mode-card" data-mode="cbt">
+              <div class="mode-card-title">CBT Exam Mode</div>
+              <div class="mode-card-desc">NTA countdown timer, +4 / -1 marking, full scorecard at submit.</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Year &amp; Session</span>
+          <div class="pill-group" id="sessionPills">
+            <button class="pill active" data-session="ALL">All</button>
+            <button class="pill" data-session="JAN 2024">2024 Jan</button>
+            <button class="pill" data-session="APRIL 2024">2024 Apr</button>
+            <button class="pill" data-session="2023">2023</button>
+            <button class="pill" data-session="2022">2022</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Question Type</span>
+          <div class="pill-group" id="typePills">
+            <button class="pill active" data-type="ALL">All</button>
+            <button class="pill" data-type="MCQ">MCQ Only</button>
+            <button class="pill" data-type="NUMERICAL">Numerical Only</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Attempt Status</span>
+          <div class="pill-group" id="statusPills">
+            <button class="pill active" data-status="ALL">All</button>
+            <button class="pill" data-status="UNATTEMPTED">Unattempted</button>
+            <button class="pill" data-status="INCORRECT">Incorrect</button>
+            <button class="pill" data-status="BOOKMARKED">Bookmarked</button>
+          </div>
+        </div>
+
+        <div class="filter-section inline-controls">
+          <div>
+            <label class="filter-label" for="limitSelect">Question Limit</label>
+            <select id="limitSelect" class="field-input">
+              <option value="ALL">All Matching</option>
+              <option value="10">10 Questions</option>
+              <option value="25">25 Questions</option>
+              <option value="30">30 Questions (NTA Maths)</option>
+              <option value="50">50 Questions</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="orderSelect">Order</label>
+            <select id="orderSelect" class="field-input">
+              <option value="CHAPTER">Chapter &amp; Year Order</option>
+              <option value="SHUFFLE">Shuffle Randomly</option>
+              <option value="NEWEST">Newest First (2024 → 2022)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-section" id="timerConfigWrap">
+          <label class="filter-label" for="timerMinutes">CBT Countdown Duration (minutes)</label>
+          <input id="timerMinutes" type="number" min="5" max="300" value="60" class="field-input" />
+        </div>
+
+        <div class="launch-box">
+          <div class="match-summary">
+            <span>Matching Questions:</span>
+            <span class="match-count" id="matchCount">0</span>
+          </div>
+          <button id="btnStartTest" class="btn btn-primary" style="width:100%; padding:12px; font-size:14px;">
+            Start Practice / CBT Session →
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- VIEW 2: NTA CBT Workspace -->
+  <section id="cbtView" class="cbt-shell hidden">
+    <div class="cbt-subbar">
+      <div class="cbt-meta-badges">
+        <span class="badge badge-purple" id="cbtModeBadge">PRACTICE MODE</span>
+        <span class="badge badge-blue" id="cbtChapterBadge">Chapter</span>
+        <span class="badge badge-green" id="cbtSessionBadge">Session</span>
+        <span class="badge" id="cbtTypeBadge">MCQ (+4 / -1)</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="timer-pill" id="cbtTimer">00:00</span>
+        <button id="btnToggleBookmark" class="btn btn-amber btn-sm">☆ Bookmark</button>
+        <button id="btnOpenVideo" class="btn btn-video btn-sm">▶ Video Solution</button>
+        <button id="btnFinishTest" class="btn btn-success btn-sm">Submit &amp; Scorecard</button>
+        <button id="btnExitToBuilder" class="btn btn-sm">← Builder</button>
+      </div>
+    </div>
+
+    <div id="cbtMain" class="cbt-main">
+      <!-- Left: Question Display + Interaction -->
+      <div class="question-pane">
+        <div class="question-scroll" id="questionScroll">
+          <div class="q-header-row">
+            <div class="q-number-title">
+              <span id="qIndexLabel">Question 1 of 10</span>
+              <span class="badge" id="qTimeSpentBadge">0s on Q</span>
+            </div>
+            <div class="q-provenance" id="qProvenance">Source: —</div>
+          </div>
+
+          <div id="qImageCard" class="q-image-card dark-invert">
+            <img id="qImage" src="" alt="JEE Main Mathematics PYQ" />
+          </div>
+
+          <div id="qTextFallback" class="q-text-fallback hidden"></div>
+
+          <!-- MCQ Options -->
+          <div id="mcqArea" class="options-grid">
+            <button type="button" class="option-card" data-opt="A"><span class="option-key">A</span> Option A</button>
+            <button type="button" class="option-card" data-opt="B"><span class="option-key">B</span> Option B</button>
+            <button type="button" class="option-card" data-opt="C"><span class="option-key">C</span> Option C</button>
+            <button type="button" class="option-card" data-opt="D"><span class="option-key">D</span> Option D</button>
+          </div>
+
+          <!-- Numerical Keypad & Input -->
+          <div id="numericalArea" class="numerical-box hidden">
+            <label class="filter-label" for="numInput">Enter Numerical Value</label>
+            <input id="numInput" type="text" class="num-input" placeholder="e.g. 48 or -12" autocomplete="off" />
+            <div class="num-keypad" id="numKeypad">
+              <button type="button" class="num-key" data-key="7">7</button>
+              <button type="button" class="num-key" data-key="8">8</button>
+              <button type="button" class="num-key" data-key="9">9</button>
+              <button type="button" class="num-key" data-key="BACK">⌫</button>
+              <button type="button" class="num-key" data-key="4">4</button>
+              <button type="button" class="num-key" data-key="5">5</button>
+              <button type="button" class="num-key" data-key="6">6</button>
+              <button type="button" class="num-key" data-key="-">-</button>
+              <button type="button" class="num-key" data-key="1">1</button>
+              <button type="button" class="num-key" data-key="2">2</button>
+              <button type="button" class="num-key" data-key="3">3</button>
+              <button type="button" class="num-key" data-key=".">.</button>
+              <button type="button" class="num-key wide" data-key="0">0</button>
+              <button type="button" class="num-key wide" data-key="CLEAR">Clear</button>
+            </div>
+          </div>
+
+          <!-- Practice Mode Feedback -->
+          <div id="practiceFeedback" class="feedback-banner hidden">
+            <div>
+              <strong id="feedbackTitle">Correct!</strong>
+              <div id="feedbackDetail" style="font-size:12.5px; margin-top:2px;"></div>
+            </div>
+            <button id="btnFeedbackVideo" class="btn btn-video btn-sm">▶ Watch Video Solution</button>
+          </div>
+
+          <!-- Collapsible Searchable / LaTeX Text Transcript -->
+          <details class="ocr-details" id="ocrDetails">
+            <summary>Question Text / MathJax Transcript (OCR Extracted)</summary>
+            <div class="ocr-body" id="ocrBody"></div>
+          </details>
+        </div>
+
+        <!-- NTA Bottom Action Bar -->
+        <div class="q-action-bar">
+          <div class="q-action-group">
+            <button id="btnPrevQ" class="btn">← Previous</button>
+            <button id="btnClearResp" class="btn btn-danger">Clear Response</button>
+            <button id="btnMarkReview" class="btn btn-purple">Mark for Review &amp; Next</button>
+          </div>
+          <div class="q-action-group">
+            <button id="btnCheckAnswer" class="btn btn-primary">Check Answer</button>
+            <button id="btnSaveNext" class="btn btn-success">Save &amp; Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Split-Pane: Integrated YouTube Video Player -->
+      <aside id="videoPane" class="video-pane hidden">
+        <div class="video-pane-header">
+          <div>
+            <div style="font-weight:700; font-size:13.5px;">Video Solution</div>
+            <div class="brand-sub" id="videoTimestampLabel">Starts at 00:00</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <a id="btnOpenYouTubeExt" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open on YouTube ↗</a>
+            <button id="btnCloseVideo" class="btn btn-sm">✕</button>
+          </div>
+        </div>
+        <div class="video-frame-wrap" id="videoFrameWrap">
+          <iframe id="videoIframe" src="" title="Neha Agrawal Video Solution" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="video-pane-body">
+          <div id="videoFallbackNotice" class="badge badge-amber hidden">No direct video timestamp was linked in the source PDF for this question.</div>
+          <div style="font-size:12px; color:var(--text-secondary);">
+            Tip: If YouTube blocks embedded playback for a specific livestream on localhost, click <strong>Open on YouTube ↗</strong> above to jump straight to the exact timestamp.
+          </div>
+          <button id="btnSeekVideo" class="btn btn-sm">↺ Restart at Solution Timestamp</button>
+        </div>
+      </aside>
+
+      <!-- Right Sidebar: NTA Question Palette -->
+      <aside class="palette-pane">
+        <div class="palette-legend">
+          <div class="legend-item"><span class="legend-dot dot-not-visited" id="cntNotVisited">0</span> Not Visited</div>
+          <div class="legend-item"><span class="legend-dot dot-not-answered" id="cntNotAnswered">0</span> Not Answered</div>
+          <div class="legend-item"><span class="legend-dot dot-answered" id="cntAnswered">0</span> Answered</div>
+          <div class="legend-item"><span class="legend-dot dot-marked" id="cntMarked">0</span> Marked</div>
+          <div class="legend-item" style="grid-column: span 2;"><span class="legend-dot dot-answered-marked" id="cntAnsweredMarked">0</span> Answered &amp; Marked for Review</div>
+        </div>
+        <div class="palette-grid-wrap">
+          <div class="palette-title">Question Palette</div>
+          <div id="paletteGrid" class="palette-grid"></div>
+        </div>
+        <div class="palette-footer">
+          <button id="btnSubmitFromPalette" class="btn btn-success" style="width:100%;">Submit Test / View Summary</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 3: Scorecard & Solution Review -->
+  <section id="reviewView" class="review-container hidden">
+    <div class="score-hero">
+      <div>
+        <div class="stat-label">Session Scorecard</div>
+        <div class="score-big" id="scoreTotalText">0 / 0</div>
+        <div class="brand-sub" id="scoreSubText" style="margin-top:6px;">Accuracy: — · Total Time: —</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btnRetryIncorrect" class="btn btn-amber">Retry Incorrect Only</button>
+        <button id="btnBackToBuilderFromReview" class="btn btn-primary">← New Practice / Test</button>
+      </div>
+    </div>
+
+    <div class="hero-stats" id="reviewMetricCards"></div>
+
+    <div class="table-card">
+      <div class="panel-header" style="padding:14px 16px; margin-bottom:0; border-bottom:1px solid var(--border-subtle);">
+        <div class="panel-title">Chapter-wise Breakdown</div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Chapter</th>
+              <th>Total</th>
+              <th>Attempted</th>
+              <th>Correct</th>
+              <th>Incorrect</th>
+              <th>Accuracy</th>
+              <th>Avg Time</th>
+            </tr>
+          </thead>
+          <tbody id="chapterBreakdownBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-header">
+      <div class="panel-title">Question-by-Question Review</div>
+      <div class="pill-group" id="reviewFilterPills">
+        <button class="pill active" data-rfilter="ALL">All</button>
+        <button class="pill" data-rfilter="INCORRECT">Incorrect</button>
+        <button class="pill" data-rfilter="CORRECT">Correct</button>
+        <button class="pill" data-rfilter="UNATTEMPTED">Unattempted</button>
+        <button class="pill" data-rfilter="BOOKMARKED">Bookmarked</button>
+      </div>
+    </div>
+    <div id="reviewQList" class="review-q-list"></div>
+  </section>
+
+  <!-- Analytics & Backup Modal -->
+  <div id="analyticsModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="panel-title">Lifetime Progress &amp; Backup</div>
+          <div class="brand-sub">Stored locally in your browser (localStorage)</div>
+        </div>
+        <button id="btnCloseAnalytics" class="btn btn-sm">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+          <button id="btnExportBackup" class="btn btn-primary btn-sm">⬇ Export Progress JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            ⬆ Import Progress JSON
+            <input id="inputImportBackup" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btnResetProgress" class="btn btn-danger btn-sm">Reset All Progress</button>
+        </div>
+        <div id="analyticsChapterBars" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Video Modal (used from Review Screen) -->
+  <div id="reviewVideoModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="panel-title" id="modalVideoTitle">Video Solution</div>
+          <div class="brand-sub" id="modalVideoSub">Starts at 00:00</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a id="modalVideoExt" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open on YouTube ↗</a>
+          <button id="btnCloseReviewVideo" class="btn btn-sm">✕ Close</button>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe id="modalVideoIframe" src="" title="Video Solution" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <div class="panel-title">Submit Test?</div>
+        <button id="btnCancelSubmit" class="btn btn-sm">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary); margin-bottom:14px;">Review your attempt summary before submitting:</p>
+        <div id="submitSummaryStats" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px;"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button id="btnCancelSubmit2" class="btn">Resume Test</button>
+          <button id="btnConfirmSubmit" class="btn btn-success">Confirm Submit →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

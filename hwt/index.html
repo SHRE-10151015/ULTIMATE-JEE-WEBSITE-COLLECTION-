@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-hwt-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>HIGH WEIGHTAGE NON-PYQs · 20 Tests · 500 Qs + Written Solutions</title>
+  <link rel="stylesheet" href="hwt.css" />
+  <link rel="stylesheet" href="../kc_fx/kc_switch.css" />
+</head>
+<body>
+  <!-- Full-screen Diagonal Shutter Transition Overlay -->
+  <div class="shutter-overlay" id="shutterOverlay" aria-hidden="true">
+    <div class="shutter-band b1"></div>
+    <div class="shutter-band b2"></div>
+    <div class="shutter-band b3"></div>
+    <div class="shutter-stamp" id="shutterStamp">MATHS TOP PYQ · 643 Qs</div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="hwt-topbar" id="hwtTopbar">
+    <div class="topbar-left">
+      <button type="button" id="btnSwitchToNeha" class="switch-neha-btn" title="Switch back to MATHS TOP PYQ">
+        <span class="switch-arrow">←</span>
+        <span class="switch-label">MATHS TOP PYQ</span>
+      </button>
+      <button type="button" class="kc-trigger" id="btnKcToChemHwt" aria-label="Chemistry" onclick="KC_SKIP('../chem/index.html')">
+        <svg viewBox="0 0 28 28" fill="none" width="16" height="16">
+          <polygon points="14,2.5 24,8.2 24,19.8 14,25.5 4,19.8 4,8.2" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="14" cy="14" r="4.6" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+      </button>
+      <div class="hwt-brand" id="hwtBrandHome" role="button" tabindex="0" title="Go to High Weightage Non-PYQs Dashboard">
+        <span class="brand-stamp">NON-PYQ</span>
+        <div class="brand-meta">
+          <div class="brand-title">HIGH WEIGHTAGE NON-PYQs</div>
+          <div class="brand-sub">20 TESTS · 500 QS · SOLVED</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="hwt-nav" id="hwtNav" aria-label="HWT navigation">
+      <button type="button" class="nav-pill active" data-view="dashboard">20 Tests</button>
+      <button type="button" class="nav-pill" data-view="arena">Test Arena <span class="live-dot hidden" id="arenaLiveDot"></span></button>
+      <button type="button" class="nav-pill" data-view="sheets">Full Sheets</button>
+      <button type="button" class="nav-pill" data-view="vault">Vault <span class="pill-count hidden" id="vaultCountBadge">0</span></button>
+      <button type="button" class="nav-pill" data-view="analytics">Analytics</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button type="button" id="btnOpenFormulas" class="nb-btn nb-sm nb-blue" title="Chapter Formula Sheet (G)">ƒx Formulas</button>
+      <button type="button" id="btnThemeCycle" class="nb-btn nb-sm" title="Switch Artstyle Theme">Theme: Paper</button>
+      <button type="button" id="btnOpenBackup" class="nb-btn nb-sm" title="Backup & Settings">Backup</button>
+      <button type="button" id="btnOpenHelp" class="nb-btn nb-sm nb-icon" title="Shortcuts (?)">?</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: DASHBOARD (20-TEST MATRIX) -->
+  <main id="viewDashboard" class="hwt-container hwt-view">
+    <section class="hero-brutal">
+      <div class="hero-copy">
+        <div class="hero-tag-row">
+          <span class="sticker sticker-red">VEDANTU EKLAVYA</span>
+          <span class="sticker sticker-yellow">ALL 20 HWT MATHS</span>
+          <span class="sticker sticker-ink">100% PDF-VERIFIED</span>
+        </div>
+        <h1 class="hero-heading">500 Questions. Zero OCR Glitches. Full Written Solutions.</h1>
+        <p class="hero-sub">Every question and step-by-step solution is cropped razor-sharp straight from your master PDF. Switch into timed CBT, drill curated Must-Do Picks, or flip open the full printed sheet anytime.</p>
+        <div class="hero-actions">
+          <button type="button" id="btnQuickPicks" class="nb-btn nb-primary nb-lg">★ Drill Must-Do Picks</button>
+          <button type="button" id="btnQuickMistakes" class="nb-btn nb-yellow nb-lg">✕ Revise Mistakes</button>
+          <button type="button" id="btnQuickNext" class="nb-btn nb-lg">→ Start Next Untouched</button>
+          <button type="button" id="btnQuickResume" class="nb-btn nb-green nb-lg hidden">▶ Resume Session</button>
+        </div>
+      </div>
+      <div class="hero-hud">
+        <div class="hud-box hud-countdown" id="cdBox" title="Target JEE Main Date">
+          <div class="hud-k">JEE MAIN TARGET</div>
+          <div class="hud-v" id="cdDays">—</div>
+          <div class="hud-s" id="cdDateLbl">2027-01-01</div>
+        </div>
+        <div class="hud-grid">
+          <div class="hud-box">
+            <div class="hud-k">ATTEMPTED</div>
+            <div class="hud-v" id="statAttempted">0<small>/500</small></div>
+            <div class="mini-meter"><div class="mini-meter-fill" id="statCovBar" style="width:0%"></div></div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-k">ACCURACY</div>
+            <div class="hud-v" id="statAccuracy">—</div>
+            <div class="hud-s" id="statAccSub">0 ✓ · 0 ✕</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-k">PICKS DONE</div>
+            <div class="hud-v" id="statPicks">0</div>
+            <div class="hud-s" id="statPicksSub">of — curated</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-k">SAVED</div>
+            <div class="hud-v" id="statSaved">0</div>
+            <div class="hud-s" id="statSavedSub">bookmarks &amp; notes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="filter-strip">
+      <div class="unit-pills" id="unitPills">
+        <button type="button" class="unit-pill active" data-unit="All">ALL (20)</button>
+        <button type="button" class="unit-pill" data-unit="Algebra">Algebra</button>
+        <button type="button" class="unit-pill" data-unit="Calculus">Calculus</button>
+        <button type="button" class="unit-pill" data-unit="Vectors & 3D">Vectors &amp; 3D</button>
+        <button type="button" class="unit-pill" data-unit="Coordinate">Coordinate</button>
+        <button type="button" class="unit-pill" data-unit="Probability">Probability</button>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="testSearch" class="nb-input" placeholder="Search chapter or test # (e.g. Integration, 12)..." />
+      </div>
+    </section>
+
+    <!-- 20-Test Neo-Brutalist Grid -->
+    <section class="tests-grid" id="testsGrid"></section>
+  </main>
+
+  <!-- VIEW 2: TEST ARENA (CBT / PRACTICE / PICKS) -->
+  <main id="viewArena" class="hwt-container hwt-view hidden">
+    <div id="arenaEmpty" class="empty-card">
+      <h2>No Active Test Loaded</h2>
+      <p>Pick any of the 20 HWT tests from the matrix, or jump right into a curated Must-Do Picks drill.</p>
+      <button type="button" id="btnEmptyGoDash" class="nb-btn nb-primary nb-lg">Open 20 Tests Matrix</button>
+    </div>
+
+    <div id="arenaActive" class="arena-shell hidden">
+      <!-- Arena Control Bar -->
+      <div class="arena-bar">
+        <div class="arena-bar-left">
+          <span class="sticker sticker-red" id="arenaModeBadge">PRACTICE</span>
+          <span class="arena-title" id="arenaTitle">Test 1 · Complex Numbers</span>
+        </div>
+        <div class="arena-bar-center">
+          <button type="button" id="btnTimerToggle" class="timer-chip" title="Click to pause/resume timer">
+            <span class="t-lbl" id="timerModeLbl">TIME</span>
+            <span class="t-val" id="timerDisplay">00:00</span>
+          </button>
+        </div>
+        <div class="arena-bar-right">
+          <div class="zoom-group">
+            <button type="button" id="btnZoomOut" class="nb-btn nb-xs" title="Zoom out">−</button>
+            <span id="zoomLabel" class="zoom-val">100%</span>
+            <button type="button" id="btnZoomIn" class="nb-btn nb-xs" title="Zoom in">+</button>
+          </div>
+          <button type="button" id="btnCardMode" class="nb-btn nb-xs" title="Toggle question card tone">Card: Paper</button>
+          <button type="button" id="btnBookmarkQ" class="nb-btn nb-xs" title="Bookmark (B)">☆ Save</button>
+          <button type="button" id="btnTogglePad" class="nb-btn nb-xs" title="Scratchpad (P)">✎ Pad</button>
+          <button type="button" id="btnArenaFormulas" class="nb-btn nb-xs nb-blue" title="Formulas (G)">ƒx</button>
+          <button type="button" id="btnViewFullSheet" class="nb-btn nb-xs" title="View full PDF page">Sheet</button>
+          <button type="button" id="btnSubmitSession" class="nb-btn nb-xs nb-primary">Submit</button>
+        </div>
+      </div>
+
+      <!-- Main Grid: Question Stage + Palette -->
+      <div class="arena-grid">
+        <section class="question-stage">
+          <!-- Question Card -->
+          <article class="q-card card-paper" id="qCard">
+            <div class="q-head">
+              <div class="q-head-left">
+                <span class="q-num-stamp" id="qNumStamp">Q01 / 25</span>
+                <span class="q-origin-tag" id="qOriginTag">T01 · Q1</span>
+                <span class="q-type-tag" id="qTypeTag">MCQ · +4 / −1</span>
+                <span class="sticker sticker-yellow hidden" id="qPickTag">★ MUST-DO PICK</span>
+                <span class="sticker sticker-ink hidden" id="qMarkTag">FLAGGED</span>
+              </div>
+              <div class="q-head-right">
+                <span class="q-status-badge" id="qStatusBadge">UNVISITED</span>
+              </div>
+            </div>
+
+            <div class="key-warning hidden" id="qKeyWarning"></div>
+
+            <!-- Question Image(s) -->
+            <div class="q-img-wrap" id="qImgWrap"></div>
+          </article>
+
+          <!-- Answer Controls -->
+          <div class="answer-panel" id="answerPanel">
+            <!-- MCQ Options -->
+            <div class="mcq-grid" id="mcqOptions">
+              <button type="button" class="opt-card" data-opt="A"><span class="opt-key">A</span><span class="opt-txt">Option (a)</span></button>
+              <button type="button" class="opt-card" data-opt="B"><span class="opt-key">B</span><span class="opt-txt">Option (b)</span></button>
+              <button type="button" class="opt-card" data-opt="C"><span class="opt-key">C</span><span class="opt-txt">Option (c)</span></button>
+              <button type="button" class="opt-card" data-opt="D"><span class="opt-key">D</span><span class="opt-txt">Option (d)</span></button>
+            </div>
+
+            <!-- Numerical Input -->
+            <div class="num-wrap hidden" id="numInputWrap">
+              <div class="num-row">
+                <label class="num-lbl" for="numAnswerInput">NUMERIC ANSWER</label>
+                <input type="text" id="numAnswerInput" class="num-input" inputmode="decimal" placeholder="e.g. 8, -4, 0.33" autocomplete="off" />
+                <button type="button" id="btnNumClear" class="nb-btn nb-sm">Clear</button>
+              </div>
+              <div class="num-keypad" id="numKeypad">
+                <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="BK">⌫</button>
+                <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="-">−</button>
+                <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k=".">.</button>
+                <button type="button" data-k="0" class="span-2">0</button><button type="button" data-k="CLR" class="span-2">CLR</button>
+              </div>
+            </div>
+
+            <!-- Feedback Banner -->
+            <div class="feedback-bar hidden" id="feedbackBar"></div>
+
+            <!-- Action Buttons -->
+            <div class="action-bar">
+              <div class="action-left">
+                <button type="button" id="btnPrevQ" class="nb-btn">← Prev</button>
+                <button type="button" id="btnMarkReview" class="nb-btn">⚑ Flag</button>
+                <button type="button" id="btnClearResp" class="nb-btn">Clear</button>
+              </div>
+              <div class="action-right">
+                <button type="button" id="btnCheckAnswer" class="nb-btn nb-green">✓ Check (Enter)</button>
+                <button type="button" id="btnToggleSolution" class="nb-btn nb-yellow">★ Solution (S)</button>
+                <button type="button" id="btnNextQ" class="nb-btn nb-primary">Next →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Written Solution Drawer -->
+          <section class="sol-drawer hidden" id="solDrawer">
+            <div class="sol-head">
+              <div class="sol-head-left">
+                <span class="sticker sticker-green">WRITTEN SOLUTION</span>
+                <span class="sol-ans-pill" id="solAnsPill">KEY: B</span>
+                <span class="sol-page-lbl" id="solPageLbl">PDF p.4</span>
+              </div>
+              <div class="sol-head-right">
+                <button type="button" id="btnSolOpenSheet" class="nb-btn nb-xs">Full Solution Sheet ↗</button>
+                <button type="button" id="btnSolClose" class="nb-btn nb-xs">Hide</button>
+              </div>
+            </div>
+            <div class="sol-img-wrap card-paper" id="solImgWrap"></div>
+            <div class="note-box">
+              <label for="qNoteInput" class="note-lbl">MY 1-LINE TAKEAWAY / MISTAKE NOTE</label>
+              <div class="note-row">
+                <input type="text" id="qNoteInput" class="nb-input" placeholder="e.g. Forgot modulus triangle inequality sign..." />
+                <button type="button" id="btnSaveNote" class="nb-btn nb-sm nb-primary">Save</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Right Sidebar: NTA Palette & Live Stats -->
+        <aside class="palette-panel">
+          <div class="pal-head">
+            <span class="pal-title">QUESTION PALETTE</span>
+            <span class="pal-progress" id="palProgress">0/25</span>
+          </div>
+          <div class="pal-legend">
+            <span><i class="lg lg-ok"></i>Correct</span>
+            <span><i class="lg lg-bad"></i>Wrong</span>
+            <span><i class="lg lg-ans"></i>Saved</span>
+            <span><i class="lg lg-flag"></i>Flag</span>
+            <span><i class="lg lg-pick"></i>Pick</span>
+          </div>
+          <div class="pal-grid" id="palGrid"></div>
+          <div class="pal-stats">
+            <div class="ps-item"><span class="ps-k">SCORE</span><span class="ps-v" id="palScore">0</span></div>
+            <div class="ps-item"><span class="ps-k">ACCURACY</span><span class="ps-v" id="palAcc">—</span></div>
+            <div class="ps-item"><span class="ps-k">FLAGGED</span><span class="ps-v" id="palFlagged">0</span></div>
+          </div>
+          <div class="pal-shortcuts">
+            <span><kbd>A–D</kbd> Pick</span>
+            <span><kbd>Enter</kbd> Check</span>
+            <span><kbd>S</kbd> Solution</span>
+            <span><kbd>←/→</kbd> Nav</span>
+            <span><kbd>G</kbd> Formulas</span>
+            <span><kbd>P</kbd> Pad</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: FULL PDF SHEETS VIEWER -->
+  <main id="viewSheets" class="hwt-container hwt-view hidden">
+    <section class="sheet-toolbar">
+      <div class="sheet-select-wrap">
+        <label class="sheet-lbl" for="sheetTestSelect">TEST</label>
+        <select id="sheetTestSelect" class="nb-select"></select>
+      </div>
+      <div class="sheet-tabs" id="sheetTabs">
+        <button type="button" class="unit-pill active" data-kind="q">Questions</button>
+        <button type="button" class="unit-pill" data-kind="ak">Answer Key</button>
+        <button type="button" class="unit-pill" data-kind="sol">Solutions</button>
+      </div>
+      <div class="sheet-nav-right">
+        <button type="button" id="btnSheetPrev" class="nb-btn nb-sm">← Prev</button>
+        <span class="sheet-page-ind" id="sheetPageInd">1 / 2</span>
+        <button type="button" id="btnSheetNext" class="nb-btn nb-sm">Next →</button>
+        <button type="button" id="btnSheetLaunch" class="nb-btn nb-sm nb-primary">Open in Arena →</button>
+      </div>
+    </section>
+    <div class="sheet-stage">
+      <img id="sheetImage" class="sheet-img" alt="HWT full PDF page" />
+    </div>
+  </main>
+
+  <!-- VIEW 4: VAULT (MISTAKES, BOOKMARKS, NOTES) -->
+  <main id="viewVault" class="hwt-container hwt-view hidden">
+    <section class="vault-head">
+      <div>
+        <h2 class="sec-h">Revision Vault</h2>
+        <p class="sec-sub">Drill mistakes, bookmarked gems, and questions where you wrote a takeaway.</p>
+      </div>
+      <div class="vault-controls">
+        <div class="unit-pills" id="vaultFilterPills">
+          <button type="button" class="unit-pill active" data-vf="wrong">Mistakes</button>
+          <button type="button" class="unit-pill" data-vf="bookmarked">Bookmarked</button>
+          <button type="button" class="unit-pill" data-vf="noted">With Notes</button>
+          <button type="button" class="unit-pill" data-vf="all">All Attempted</button>
+        </div>
+        <button type="button" id="btnDrillVault" class="nb-btn nb-primary">⚡ Drill This List</button>
+      </div>
+    </section>
+    <div id="vaultList" class="vault-grid"></div>
+  </main>
+
+  <!-- VIEW 5: ANALYTICS -->
+  <main id="viewAnalytics" class="hwt-container hwt-view hidden">
+    <section class="analytics-grid">
+      <div class="panel-nb">
+        <h2 class="sec-h">Unit Mastery</h2>
+        <div id="unitBars" class="bars-list"></div>
+      </div>
+      <div class="panel-nb">
+        <h2 class="sec-h">20-Test Accuracy Matrix</h2>
+        <div id="testBars" class="bars-list compact"></div>
+      </div>
+    </section>
+    <section class="panel-nb" style="margin-top:18px;">
+      <div class="panel-row">
+        <h2 class="sec-h">Session History</h2>
+        <button type="button" id="btnExportCSV" class="nb-btn nb-sm">Export CSV</button>
+      </div>
+      <div id="historyTableWrap" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <!-- FLOATING SCRATCHPAD DRAWER -->
+  <aside class="pad-drawer hidden" id="padDrawer">
+    <div class="pad-head">
+      <span class="sticker sticker-yellow">SCRATCHPAD</span>
+      <div class="pad-tools">
+        <button type="button" class="pad-dot active" data-color="#111318" style="background:#111318" title="Ink"></button>
+        <button type="button" class="pad-dot" data-color="#ff4d1c" style="background:#ff4d1c" title="Vermilion"></button>
+        <button type="button" class="pad-dot" data-color="#0057ff" style="background:#0057ff" title="Cobalt"></button>
+        <button type="button" id="btnPadErase" class="nb-btn nb-xs">Eraser</button>
+        <button type="button" id="btnPadClear" class="nb-btn nb-xs">Clear</button>
+        <button type="button" id="btnPadClose" class="nb-btn nb-xs">✕</button>
+      </div>
+    </div>
+    <canvas id="padCanvas" width="460" height="360"></canvas>
+  </aside>
+
+  <!-- MODAL: FORMULAS -->
+  <div class="modal-backdrop hidden" id="modalFormulas">
+    <div class="modal-nb modal-lg">
+      <div class="modal-head">
+        <h3>ƒx Formula &amp; Scope Sheet</h3>
+        <button type="button" class="nb-btn nb-xs modal-close" data-close="modalFormulas">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="formula-picker-row">
+          <label for="formulaTestSelect" class="sheet-lbl">CHAPTER</label>
+          <select id="formulaTestSelect" class="nb-select"></select>
+        </div>
+        <div id="formulaContent" class="formula-cards"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CBT RESULT SUMMARY -->
+  <div class="modal-backdrop hidden" id="modalResult">
+    <div class="modal-nb modal-lg">
+      <div class="modal-head">
+        <h3 id="resTitle">Session Complete!</h3>
+        <button type="button" class="nb-btn nb-xs modal-close" data-close="modalResult">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="res-kpis" id="resKpis"></div>
+        <div class="res-actions">
+          <button type="button" id="btnResReviewWrong" class="nb-btn nb-yellow">Review Wrong Qs</button>
+          <button type="button" id="btnResDashboard" class="nb-btn nb-primary">Back to 20 Tests</button>
+        </div>
+        <div id="resTableWrap" class="table-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BACKUP & SETTINGS -->
+  <div class="modal-backdrop hidden" id="modalBackup">
+    <div class="modal-nb">
+      <div class="modal-head">
+        <h3>Backup &amp; Settings</h3>
+        <button type="button" class="nb-btn nb-xs modal-close" data-close="modalBackup">✕</button>
+      </div>
+      <div class="modal-body stack-gap">
+        <div class="setting-row">
+          <label for="inpHwtExamDate" class="sheet-lbl">JEE MAIN TARGET DATE</label>
+          <input type="date" id="inpHwtExamDate" class="nb-input" value="2027-01-01" />
+        </div>
+        <div class="setting-row">
+          <span class="sec-sub">HWT Studio uses its own isolated storage — exporting, importing, or resetting here never touches Neha Mam PYQ Studio.</span>
+        </div>
+        <div class="btn-row-wrap">
+          <button type="button" id="btnExportJSON" class="nb-btn nb-primary">Export HWT Backup (JSON)</button>
+          <label class="nb-btn file-lbl">Import Backup (JSON)<input type="file" id="inpImportJSON" accept=".json" hidden /></label>
+          <button type="button" id="btnResetHWT" class="nb-btn nb-danger">Reset HWT Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SHORTCUTS -->
+  <div class="modal-backdrop hidden" id="modalHelp">
+    <div class="modal-nb">
+      <div class="modal-head">
+        <h3>Keyboard Shortcuts</h3>
+        <button type="button" class="nb-btn nb-xs modal-close" data-close="modalHelp">✕</button>
+      </div>
+      <div class="modal-body shortcut-grid">
+        <div><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd></div><div>Select MCQ Option</div>
+        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div><div>Select MCQ Option A–D</div>
+        <div><kbd>Enter</kbd></div><div>Check Answer</div>
+        <div><kbd>S</kbd></div><div>Toggle Written Solution</div>
+        <div><kbd>←</kbd> / <kbd>→</kbd> or <kbd>J</kbd> / <kbd>K</kbd></div><div>Prev / Next Question</div>
+        <div><kbd>F</kbd></div><div>Flag / Mark for Review</div>
+        <div><kbd>B</kbd></div><div>Bookmark Question</div>
+        <div><kbd>P</kbd></div><div>Toggle Scratchpad</div>
+        <div><kbd>G</kbd></div><div>Open Formula Sheet</div>
+        <div><kbd>Esc</kbd></div><div>Close Modal / Drawer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-nb hidden" id="toastNb"></div>
+
+  <script src="hwt_data.js"></script>
+  <script src="hwt.js"></script>
+  <script src="../kc_fx/kc_switch.js"></script>
+</body>
+</html>

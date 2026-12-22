@@ -1,0 +1,62 @@
+=== NEHA AGRAWAL JEE MAIN MATHS PYQ EXTRACTION REPORT ===
+Generated: 2026-11-28 21:53:07
+Elapsed: 1105.9s
+
+Note on Source PDF Format:
+  All 6 source PDFs store question statements & A/B/C/D options as embedded PNG images.
+  Each unique question PNG has been saved losslessly in assets/q_XXX.png for pixel-accurate
+  rendering, and RapidOCR + regex LaTeX normalization has populated questionText for search.
+
+Source PDF Counts (Raw Extractions):
+  - TOP 157 VECTORS & 3D + CO-ORDINATE GEOMETRY PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf: 157
+  - TOP 164 CALCULUS PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf: 164
+  - TOP 200 PYQs of JEE Mains 2022 CHAPTERWISE.pdf: 200
+  - TOP 200 PYQs of JEE Mains 2023 CHAPTERWISE.pdf: 200
+  - TOP 322 ALGEBRA PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf: 322
+  - Top 243 PYQs of JEE Mains 2024 CHAPTERWISE.pdf: 243
+Total raw placements: 1286
+Merged near-duplicate re-renders: 1 -> [(('Conic Sections', '2022', 'D', 'OdafAKvssMI', 1832), 'd01e1755', '945c3e7b')]
+Total unique deduplicated questions: 643
+
+Question Types:
+  - MCQ: 400
+  - NUMERICAL: 243
+
+Session Breakdown:
+  - JAN 2024: 135
+  - APRIL 2024: 108
+  - 2023: 200
+  - 2022: 200
+
+Chapter Breakdown:
+  - Vectors: 33
+  - 3D Geometry: 33
+  - Straight Lines: 28
+  - Circles: 26
+  - Conic Sections: 37
+  - Limits, Continuity & Differentiability: 38
+  - Application of Derivatives: 28
+  - Integration: 44
+  - Differential Equations: 34
+  - Area Under Curve: 20
+  - Sequence & Series: 37
+  - Matrices & Determinants: 40
+  - Complex Numbers: 30
+  - Quadratic Equations: 25
+  - Binomial Theorem: 33
+  - Permutations & Combinations: 29
+  - Probability: 27
+  - Sets, Relations & Functions: 41
+  - Trigonometry: 38
+  - Statistics: 22
+
+Video Solution Links Matched: 638/643
+OCR Searchable Text Populated: 642/643
+Answer Key Conflicts Resolved: 1
+  * PYQ_637 (Statistics / 2023): hasBadges=False, candidates=[('TOP 200 PYQs of JEE Mains 2023 CHAPTERWISE.pdf', 196, '8'), ('TOP 322 ALGEBRA PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf', 322, 'A')] -> resolved='8'
+Questions without direct timestamp link in source PDFs (5):
+  * PYQ_025 (Vectors, 2023): [('TOP 157 VECTORS & 3D + CO-ORDINATE GEOMETRY PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf', 25), ('TOP 200 PYQs of JEE Mains 2023 CHAPTERWISE.pdf', 144)]
+  * PYQ_386 (Matrices & Determinants, 2023): [('TOP 200 PYQs of JEE Mains 2023 CHAPTERWISE.pdf', 22), ('TOP 322 ALGEBRA PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf', 65)]
+  * PYQ_533 (Probability, 2023): [('TOP 200 PYQs of JEE Mains 2023 CHAPTERWISE.pdf', 76), ('TOP 322 ALGEBRA PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf', 212)]
+  * PYQ_562 (Sets, Relations & Functions, 2023): [('TOP 200 PYQs of JEE Mains 2023 CHAPTERWISE.pdf', 82), ('TOP 322 ALGEBRA PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf', 241)]
+  * PYQ_597 (Trigonometry, 2023): [('TOP 200 PYQs of JEE Mains 2023 CHAPTERWISE.pdf', 154), ('TOP 322 ALGEBRA PYQs of JEE Mains (2022-2024) CHAPTERWISE.pdf', 276)]

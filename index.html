@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>MATHS TOP PYQ · JEE Main Top 643 PYQs (2022–2024)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="kc_fx/kc_switch.css" />
+</head>
+<body>
+  <!-- Background subtle ambient orbs -->
+  <div class="bg-orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0" title="Go to Dashboard">
+      <span class="brand-badge">Σ 643</span>
+      <div class="brand-text">
+        <div class="brand-title">MATHS TOP PYQ</div>
+        <div class="brand-sub">JEE Main Maths · 2022–2024</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="mainNav" aria-label="Main navigation">
+      <button type="button" class="nav-tab active" data-view="dashboard">Dashboard</button>
+      <button type="button" class="nav-tab" data-view="builder">CBT Builder</button>
+      <button type="button" class="nav-tab" data-view="vault">Mistake Vault <span class="nav-badge hidden" id="navDueBadge">0</span></button>
+      <button type="button" class="nav-tab" data-view="browse">All 643 Qs</button>
+      <button type="button" class="nav-tab" data-view="analytics">Analytics</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="kc-trigger" id="btnKcToChem" aria-label="Chemistry" onclick="KC_SKIP('chem/index.html')">
+        <svg viewBox="0 0 28 28" fill="none" width="17" height="17">
+          <polygon points="14,2.5 24,8.2 24,19.8 14,25.5 4,19.8 4,8.2" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+          <circle cx="14" cy="14" r="4.6" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </button>
+      <button type="button" id="btnSwitchHwt" class="btn btn-sm hwt-switch-btn" title="Switch to High Weightage Non-PYQs (20 Tests · 500 Qs + Written Solutions)">HIGH WEIGHTAGE NON-PYQs →</button>
+      <button type="button" id="btnResumeTop" class="btn btn-amber btn-sm hidden" title="Resume saved session">Resume</button>
+      <button type="button" id="btnOpenFormulasGlobal" class="btn btn-sm" title="20-Chapter Formula & Trick Sheet (G)">ƒx Formulas</button>
+      <button type="button" id="btnFocusToggle" class="btn btn-sm" title="Focus Timer & Ambient Audio">
+        <span id="focusNavDot" class="status-dot"></span>
+        <span id="focusNavLabel">Focus</span>
+      </button>
+      <button type="button" id="btnThemeToggle" class="btn btn-sm" title="Switch Theme">Theme</button>
+      <button type="button" id="btnBackupOpen" class="btn btn-sm" title="Backup & Settings">Backup</button>
+      <button type="button" id="btnShortcutsOpen" class="btn btn-sm btn-icon" title="Keyboard Shortcuts (?)">?</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: DASHBOARD -->
+  <main id="viewDashboard" class="container view-section">
+    <section class="hero-card">
+      <div class="hero-left">
+        <div class="hero-kicker">JEE Main Mathematics · Verified 643-Q Bank</div>
+        <h1 class="hero-title" id="heroGreeting">Ready to crush Maths PYQs today?</h1>
+        <p class="hero-desc" id="heroSubtitle">420 MCQs · 223 Numericals · 20 Chapters · 638 timestamped Neha Mam video solutions · 100% offline-ready.</p>
+        <div class="hero-cta-row">
+          <button type="button" id="btnQuickBeginner" class="btn btn-primary">🌱 Beginner Easy-Start</button>
+          <button type="button" id="btnQuickLearn" class="btn btn-video">🎓 Guided Learn (Watch First)</button>
+          <button type="button" id="btnQuickSprint" class="btn">⚡ 20-Q Sprint</button>
+          <button type="button" id="btnQuickMistakes" class="btn btn-amber">🔥 Revise Due</button>
+          <button type="button" id="btnQuickWeak" class="btn">🎯 Weak Drill</button>
+          <button type="button" id="btnQuickResume" class="btn btn-success hidden">▶ Resume Active Session</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="goal-ring-wrap" id="dailyGoalCard" title="Click to edit daily target">
+          <svg class="goal-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-track" cx="50" cy="50" r="42" />
+            <circle class="ring-fill" id="goalRingFill" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+          </svg>
+          <div class="goal-ring-text">
+            <div class="goal-num" id="goalTodayNum">0</div>
+            <div class="goal-den" id="goalTargetDen">/ 25 today</div>
+          </div>
+        </div>
+        <div class="hero-mini-stats">
+          <div class="mini-stat" id="countdownCard" title="Click to edit target exam date">
+            <span class="mini-label">JEE Countdown</span>
+            <span class="mini-val" id="cdDays">—</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Streak</span>
+            <span class="mini-val" id="dashStreak">0d</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Focus Today</span>
+            <span class="mini-val" id="dashFocusMin">0m</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="dashStatsGrid">
+      <div class="stat-card">
+        <div class="stat-label">Coverage</div>
+        <div class="stat-value" id="statCoverageVal">0%</div>
+        <div class="stat-sub" id="statCoverageSub">0 / 643 attempted</div>
+        <div class="bar-track"><div class="bar-fill" id="statCoverageBar" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-value" id="statAccuracyVal">—</div>
+        <div class="stat-sub" id="statAccuracySub">0 correct · 0 wrong</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">SRS Due Now</div>
+        <div class="stat-value" id="statDueVal" style="color:var(--amber)">0</div>
+        <div class="stat-sub" id="statDueSub">Scheduled revisions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Saved / Notes</div>
+        <div class="stat-value" id="statSavedVal" style="color:var(--purple)">0</div>
+        <div class="stat-sub" id="statSavedSub">0 bookmarks · 0 notes</div>
+      </div>
+    </section>
+
+    <!-- Weak Chapter Detector + Unit Group Cards -->
+    <div class="dash-split">
+      <section class="panel" id="weakDetectorPanel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Weak Chapter Detector</div>
+            <div class="panel-sub">Lowest accuracy attempted chapters or high-weightage starters</div>
+          </div>
+          <button type="button" id="btnDrillWeakTop" class="btn btn-sm btn-primary">Drill Weakest →</button>
+        </div>
+        <div id="weakList" class="weak-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Unit Mastery</div>
+            <div class="panel-sub">One-click launch any branch in Practice or CBT</div>
+          </div>
+        </div>
+        <div id="unitCards" class="unit-cards"></div>
+      </section>
+    </div>
+
+    <!-- 20-Chapter Mastery Grid -->
+    <section class="panel" style="margin-top:16px;">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">All 20 Chapters</div>
+          <div class="panel-sub">Click any chapter to practice instantly or open CBT</div>
+        </div>
+        <div class="inline-filter-row">
+          <div class="pill-group" id="dashGroupPills">
+            <button type="button" class="pill active" data-group="ALL">All (20)</button>
+            <button type="button" class="pill" data-group="ALGEBRA">Algebra (322)</button>
+            <button type="button" class="pill" data-group="CALCULUS">Calculus (164)</button>
+            <button type="button" class="pill" data-group="VEC_COORD">Vectors &amp; Coord (157)</button>
+          </div>
+          <input type="search" id="dashChapterSearch" class="field-input compact" placeholder="Filter chapter..." />
+        </div>
+      </div>
+      <div id="dashChapterGrid" class="chapter-mastery-grid"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: CUSTOM TEST BUILDER -->
+  <main id="viewBuilder" class="container view-section hidden">
+    <div class="builder-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">1. Select Chapters &amp; Keywords</div>
+            <div class="panel-sub" id="selectedChaptersSummary">All 20 chapters selected</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btnSelectAllChapters" class="btn btn-sm">All</button>
+            <button type="button" id="btnClearChapters" class="btn btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <input id="builderSearch" type="search" class="search-box" placeholder="Search 643 PYQs by text, formula keyword, ID, chapter, or year..." />
+
+        <div class="preset-row" id="builderPresets">
+          <button type="button" class="pill" data-preset="BEGINNER">🌱 Beginner Easy-Start</button>
+          <button type="button" class="pill" data-preset="ALL">All (643)</button>
+          <button type="button" class="pill" data-preset="ALGEBRA">Algebra (322)</button>
+          <button type="button" class="pill" data-preset="CALCULUS">Calculus (164)</button>
+          <button type="button" class="pill" data-preset="VECTORS_COORDINATE">Vec &amp; 3D + Coord (157)</button>
+          <button type="button" class="pill" data-preset="HIGH_WEIGHTAGE">High-Weightage</button>
+          <button type="button" class="pill" data-preset="FRESH_2024">2024 Fresh</button>
+          <button type="button" class="pill" data-preset="UNATTEMPTED">Unattempted</button>
+          <button type="button" class="pill" data-preset="MISTAKES">Mistakes</button>
+          <button type="button" class="pill" data-preset="BOOKMARKED">Bookmarked</button>
+          <button type="button" class="pill" data-preset="DUE">SRS Due</button>
+        </div>
+
+        <div id="chapterGrid" class="chapter-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">2. Configure Session</div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Mode</span>
+          <div class="mode-cards">
+            <button type="button" class="mode-card active" data-mode="practice">
+              <div class="mode-card-title">Practice</div>
+              <div class="mode-card-desc">Instant check, confidence, SRS &amp; video anytime.</div>
+            </button>
+            <button type="button" class="mode-card" data-mode="learn">
+              <div class="mode-card-title">🎓 Learn (Guided)</div>
+              <div class="mode-card-desc">Watch first + formulas + 1-line takeaway → quiz blind in 2d.</div>
+            </button>
+            <button type="button" class="mode-card" data-mode="cbt">
+              <div class="mode-card-title">CBT Exam</div>
+              <div class="mode-card-desc">NTA timer, +4/−1 marking, locked until submit.</div>
+            </button>
+            <button type="button" class="mode-card" data-mode="sprint">
+              <div class="mode-card-title">Speed Sprint</div>
+              <div class="mode-card-desc">Instant feedback + per-question target timer.</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Year &amp; Session</span>
+          <div class="pill-group" id="sessionPills">
+            <button type="button" class="pill active" data-session="ALL">All</button>
+            <button type="button" class="pill" data-session="JAN 2024">Jan 2024</button>
+            <button type="button" class="pill" data-session="APRIL 2024">Apr 2024</button>
+            <button type="button" class="pill" data-session="2023">2023</button>
+            <button type="button" class="pill" data-session="2022">2022</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Question Type</span>
+          <div class="pill-group" id="typePills">
+            <button type="button" class="pill active" data-type="ALL">All</button>
+            <button type="button" class="pill" data-type="M">MCQ (420)</button>
+            <button type="button" class="pill" data-type="N">Numerical (223)</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">Attempt Status</span>
+          <div class="pill-group" id="statusPills">
+            <button type="button" class="pill active" data-status="ALL">All</button>
+            <button type="button" class="pill" data-status="UNATTEMPTED">Unattempted</button>
+            <button type="button" class="pill" data-status="CORRECT">Correct</button>
+            <button type="button" class="pill" data-status="INCORRECT">Incorrect</button>
+            <button type="button" class="pill" data-status="BOOKMARKED">Bookmarked</button>
+            <button type="button" class="pill" data-status="REVISIT">Revisit</button>
+            <button type="button" class="pill" data-status="DUE">SRS Due</button>
+            <button type="button" class="pill" data-status="NOTES">Has Notes</button>
+          </div>
+        </div>
+
+        <div class="filter-section inline-controls">
+          <div>
+            <label class="filter-label" for="limitSelect">Question Limit</label>
+            <select id="limitSelect" class="field-input">
+              <option value="ALL">All Matching</option>
+              <option value="10">10 Questions</option>
+              <option value="20">20 Questions</option>
+              <option value="25">25 Questions (JEE Maths)</option>
+              <option value="30">30 Questions (Legacy NTA)</option>
+              <option value="50">50 Questions</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="orderSelect">Order</label>
+            <select id="orderSelect" class="field-input">
+              <option value="BEGINNER">Beginner Easy-Start (Easiest ROI First)</option>
+              <option value="CHAPTER">Chapter &amp; Year</option>
+              <option value="NEWEST">Newest First (2024 → 2022)</option>
+              <option value="SHUFFLE">Shuffle Randomly</option>
+              <option value="WEAKEST">Weakest Chapters First</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-section hidden" id="cbtTimerWrap">
+          <label class="filter-label" for="timerMinutes">CBT Countdown Duration (minutes)</label>
+          <input id="timerMinutes" type="number" min="5" max="300" value="60" class="field-input" />
+        </div>
+
+        <div class="filter-section hidden" id="sprintTargetWrap">
+          <label class="filter-label" for="sprintSecPerQ">Target Seconds per Question</label>
+          <input id="sprintSecPerQ" type="number" min="30" max="600" value="120" class="field-input" />
+        </div>
+
+        <div class="launch-box">
+          <div class="match-summary">
+            <span>Matching Questions</span>
+            <span class="match-count" id="matchCount">643 Qs</span>
+          </div>
+          <div class="panel-sub" id="matchBreakdown" style="margin-top:-6px;">420 MCQ · 223 Numerical</div>
+          <button type="button" id="btnStartSession" class="btn btn-primary btn-lg">Start Session →</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- VIEW 3: CBT / PRACTICE / SPRINT WORKSPACE -->
+  <section id="viewCbt" class="cbt-shell hidden">
+    <div class="cbt-subbar">
+      <div class="cbt-meta-badges">
+        <span class="badge badge-purple" id="cbtModeBadge">PRACTICE</span>
+        <span class="badge badge-blue" id="cbtChapterBadge">Chapter</span>
+        <span class="badge badge-green" id="cbtSessionBadge">Session</span>
+        <span class="badge" id="cbtTypeBadge">MCQ (+4 / −1)</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="timer-pill" id="cbtTimer">00:00</span>
+        <div class="zoom-controls" title="Question Zoom">
+          <button type="button" id="btnZoomOut" class="btn btn-sm btn-icon">−</button>
+          <span id="zoomLabel" class="zoom-label">100%</span>
+          <button type="button" id="btnZoomIn" class="btn btn-sm btn-icon">+</button>
+        </div>
+        <button type="button" id="btnCardMode" class="btn btn-sm" title="Cycle Q-Card style (I)">Card: Dark</button>
+        <button type="button" id="btnToggleBookmark" class="btn btn-amber btn-sm" title="Bookmark (B)">☆</button>
+        <button type="button" id="btnToggleRevisit" class="btn btn-sm" title="Flag for Revisit (R)">↻ Revisit</button>
+        <button type="button" id="btnToggleFormulas" class="btn btn-sm" title="Chapter Formula Sheet (G)">ƒx Formulas</button>
+        <button type="button" id="btnTogglePad" class="btn btn-sm" title="Rough Scratchpad (S)">✎ Pad</button>
+        <button type="button" id="btnOpenVideo" class="btn btn-video btn-sm" title="Video Solution (V)">▶ Video</button>
+        <button type="button" id="btnToggleZen" class="btn btn-sm btn-icon" title="Zen Focus Mode (Z)">⛶</button>
+        <button type="button" id="btnFinishTest" class="btn btn-success btn-sm">Submit</button>
+        <button type="button" id="btnExitCbt" class="btn btn-sm">← Exit</button>
+      </div>
+    </div>
+
+    <div id="cbtMain" class="cbt-main">
+      <!-- Left: Question Display -->
+      <div class="question-pane">
+        <div class="question-scroll" id="questionScroll">
+          <div class="q-header-row">
+            <div class="q-number-title">
+              <span id="qIndexLabel">Question 1 of 10</span>
+              <span class="badge" id="qTimeSpentBadge">0s</span>
+              <span class="badge badge-green hidden" id="qVerifiedBadge" title="Type & answer key verified manually">✓ Key Verified</span>
+              <span class="badge badge-amber hidden" id="qPrevStatusBadge"></span>
+            </div>
+            <div class="q-provenance" id="qProvenance">—</div>
+          </div>
+
+          <div id="sprintProgressWrap" class="sprint-bar-track hidden">
+            <div id="sprintProgressFill" class="sprint-bar-fill"></div>
+          </div>
+
+          <div id="qImageCard" class="q-image-card mode-dark">
+            <img id="qImage" src="" alt="JEE Main Mathematics PYQ" decoding="async" />
+          </div>
+
+          <!-- MCQ Options -->
+          <div id="mcqArea" class="options-grid">
+            <button type="button" class="option-card" data-opt="A"><span class="option-key">A</span><span class="option-label">Option A</span><span class="option-hint">1</span></button>
+            <button type="button" class="option-card" data-opt="B"><span class="option-key">B</span><span class="option-label">Option B</span><span class="option-hint">2</span></button>
+            <button type="button" class="option-card" data-opt="C"><span class="option-key">C</span><span class="option-label">Option C</span><span class="option-hint">3</span></button>
+            <button type="button" class="option-card" data-opt="D"><span class="option-key">D</span><span class="option-label">Option D</span><span class="option-hint">4</span></button>
+          </div>
+
+          <!-- Numerical Keypad -->
+          <div id="numericalArea" class="numerical-box hidden">
+            <label class="filter-label" for="numInput">Enter Numerical Answer</label>
+            <input id="numInput" type="text" inputmode="decimal" class="num-input" placeholder="e.g. 48 or -4" autocomplete="off" />
+            <div class="num-keypad" id="numKeypad">
+              <button type="button" class="num-key" data-key="7">7</button>
+              <button type="button" class="num-key" data-key="8">8</button>
+              <button type="button" class="num-key" data-key="9">9</button>
+              <button type="button" class="num-key key-muted" data-key="BACK">⌫</button>
+              <button type="button" class="num-key" data-key="4">4</button>
+              <button type="button" class="num-key" data-key="5">5</button>
+              <button type="button" class="num-key" data-key="6">6</button>
+              <button type="button" class="num-key key-muted" data-key="-">±</button>
+              <button type="button" class="num-key" data-key="1">1</button>
+              <button type="button" class="num-key" data-key="2">2</button>
+              <button type="button" class="num-key" data-key="3">3</button>
+              <button type="button" class="num-key key-muted" data-key=".">.</button>
+              <button type="button" class="num-key wide" data-key="0">0</button>
+              <button type="button" class="num-key wide key-danger" data-key="CLEAR">Clear</button>
+            </div>
+          </div>
+
+          <!-- Confidence selector (Practice / Sprint) -->
+          <div id="confidenceRow" class="meta-tag-row">
+            <span class="meta-tag-label">Confidence:</span>
+            <button type="button" class="chip-sm" data-conf="confident">Confident</button>
+            <button type="button" class="chip-sm" data-conf="50-50">50-50</button>
+            <button type="button" class="chip-sm" data-conf="guess">Guess</button>
+          </div>
+
+          <!-- Practice / Sprint Feedback Banner -->
+          <div id="practiceFeedback" class="feedback-banner hidden">
+            <div class="feedback-main">
+              <div>
+                <strong id="feedbackTitle">Correct!</strong>
+                <div id="feedbackDetail" class="panel-sub" style="margin-top:2px;"></div>
+              </div>
+              <div class="btn-row">
+                <span class="badge hidden" id="srsBadge"></span>
+                <button type="button" id="btnGotItQueue" class="btn btn-amber btn-sm hidden" title="Schedule blind re-solve in 2 days">💡 Got It → Test in 2d</button>
+                <button type="button" id="btnFeedbackVideo" class="btn btn-video btn-sm">▶ Video Solution</button>
+              </div>
+            </div>
+            <div id="mistakeReasonRow" class="meta-tag-row hidden" style="margin-top:10px;">
+              <span class="meta-tag-label">Why wrong?</span>
+              <button type="button" class="chip-sm" data-reason="Silly Error">Silly Error</button>
+              <button type="button" class="chip-sm" data-reason="Concept Gap">Concept Gap</button>
+              <button type="button" class="chip-sm" data-reason="Formula Forgot">Formula Forgot</button>
+              <button type="button" class="chip-sm" data-reason="Time Pressure">Time Pressure</button>
+              <button type="button" class="chip-sm" data-reason="Calculation">Calculation</button>
+            </div>
+          </div>
+
+          <!-- Guided Learn Mode Action Strip (Watch → Understand → Test Blind in 2d) -->
+          <div id="learnActionRow" class="learn-strip hidden">
+            <div class="learn-strip-title">🎓 Guided Learn Mode — Watch Neha Mam's approach, note the 1-line trap, then lock it in:</div>
+            <div class="btn-row">
+              <button type="button" id="btnLearnGotIt" class="btn btn-amber btn-sm">💡 Got It — Test Me Blind in 2d</button>
+              <button type="button" id="btnLearnSolvedHint" class="btn btn-success btn-sm">✓ Solved After Hint / Formula</button>
+              <button type="button" id="btnLearnConfused" class="btn btn-danger btn-sm">😕 Still Confused (Retry Tomorrow)</button>
+            </div>
+          </div>
+
+          <!-- Personal Notes & Saved Photo Solutions -->
+          <details class="sub-drawer" id="notesDrawer">
+            <summary>Notes &amp; Saved Solution Photos <span class="badge" id="notesCountBadge" style="margin-left:6px;">0</span></summary>
+            <div class="drawer-body">
+              <textarea id="noteInput" class="note-textarea" rows="3" placeholder="Jot down key formula, trap, shortcut, or trick for this PYQ..."></textarea>
+              <div class="btn-row" style="margin-top:8px; justify-content:space-between;">
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  + Attach Solution Photo
+                  <input id="notePhotoInput" type="file" accept="image/*" multiple class="hidden" />
+                </label>
+                <button type="button" id="btnSaveNote" class="btn btn-primary btn-sm">Save Note</button>
+              </div>
+              <div id="savedSolPhotos" class="sol-photo-grid"></div>
+            </div>
+          </details>
+
+          <!-- Collapsible OCR Text -->
+          <details class="sub-drawer" id="ocrDetails">
+            <summary>OCR Search Transcript (reference only — image above is exact)</summary>
+            <div class="drawer-body ocr-text" id="ocrBody"></div>
+          </details>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="q-action-bar">
+          <div class="q-action-group">
+            <button type="button" id="btnPrevQ" class="btn">← Prev</button>
+            <button type="button" id="btnClearResp" class="btn btn-danger">Clear</button>
+            <button type="button" id="btnMarkReview" class="btn btn-purple">Mark &amp; Next</button>
+          </div>
+          <div class="q-action-group">
+            <button type="button" id="btnCheckAnswer" class="btn btn-primary">Check Answer</button>
+            <button type="button" id="btnSaveNext" class="btn btn-success">Save &amp; Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Split-Pane: Scratchpad Canvas -->
+      <aside id="padPane" class="side-pane hidden">
+        <div class="side-pane-header">
+          <div>
+            <div style="font-weight:700; font-size:13.5px;">Rough Scratchpad</div>
+            <div class="panel-sub">Saved per question · exportable</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btnPadSavePhoto" class="btn btn-primary btn-sm" title="Save canvas to question notes">💾 Save</button>
+            <button type="button" id="btnClosePad" class="btn btn-sm btn-icon">✕</button>
+          </div>
+        </div>
+        <div class="pad-toolbar">
+          <div class="btn-row">
+            <button type="button" class="tool-btn active" data-tool="pen">Pen</button>
+            <button type="button" class="tool-btn" data-tool="hi">Glow</button>
+            <button type="button" class="tool-btn" data-tool="eraser">Erase</button>
+          </div>
+          <div class="color-dots" id="padColors">
+            <button type="button" class="c-dot active" data-color="#f8fafc" style="background:#f8fafc"></button>
+            <button type="button" class="c-dot" data-color="#60a5fa" style="background:#60a5fa"></button>
+            <button type="button" class="c-dot" data-color="#34d399" style="background:#34d399"></button>
+            <button type="button" class="c-dot" data-color="#fb7185" style="background:#fb7185"></button>
+            <button type="button" class="c-dot" data-color="#fbbf24" style="background:#fbbf24"></button>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btnPadUndo" class="btn btn-sm btn-icon" title="Undo">↶</button>
+            <button type="button" id="btnPadClear" class="btn btn-sm btn-danger">Clear</button>
+          </div>
+        </div>
+        <div class="pad-canvas-wrap">
+          <canvas id="padCanvas"></canvas>
+        </div>
+      </aside>
+
+      <!-- Optional Split-Pane: YouTube Video Solution -->
+      <aside id="videoPane" class="side-pane hidden">
+        <div class="side-pane-header">
+          <div>
+            <div style="font-weight:700; font-size:13.5px;">Video Solution</div>
+            <div class="panel-sub" id="videoTimestampLabel">Starts at 00:00</div>
+          </div>
+          <div class="btn-row">
+            <a id="btnOpenYouTubeExt" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">YouTube ↗</a>
+            <button type="button" id="btnCloseVideo" class="btn btn-sm btn-icon">✕</button>
+          </div>
+        </div>
+        <div class="video-frame-wrap" id="videoFrameWrap">
+          <iframe id="videoIframe" src="" title="Neha Agrawal Video Solution" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="side-pane-body">
+          <div id="videoFileProtoNotice" class="badge badge-red hidden" style="white-space:normal; border-radius:8px; padding:7px 9px; line-height:1.35;">Opened via file:// — YouTube Error 153 happens without http:// Referer. Double-click start_cbt.bat to fix embedded video, or click YouTube ↗.</div>
+          <div id="videoFallbackNotice" class="badge badge-amber hidden">No direct video timestamp was linked in the source PDF for this question.</div>
+          <div class="btn-row">
+            <button type="button" id="btnSeekMinus30" class="btn btn-sm">−30s</button>
+            <button type="button" id="btnSeekVideo" class="btn btn-sm" style="flex:1;">↺ PDF Timestamp</button>
+            <button type="button" id="btnSeekPlus30" class="btn btn-sm">+30s</button>
+          </div>
+          <div class="takeaway-box">
+            <label class="filter-label" for="takeawayInput" style="margin-bottom:4px;">1-Line Takeaway (the step you wouldn't think of)</label>
+            <div style="display:flex; gap:6px;">
+              <input id="takeawayInput" type="text" class="field-input" style="font-size:12px; padding:6px 9px;" placeholder="e.g. Divide by e^(2x), put t = e^x - e^(-x)" />
+              <button type="button" id="btnSaveTakeaway" class="btn btn-primary btn-sm">Save</button>
+            </div>
+          </div>
+          <div class="panel-sub">If YouTube blocks embedding locally, click <strong>YouTube ↗</strong> to jump straight to that exact second.</div>
+        </div>
+      </aside>
+
+      <!-- Optional Split-Pane: 20-Chapter Formula & Trick Sheet -->
+      <aside id="formulasPane" class="side-pane hidden">
+        <div class="side-pane-header">
+          <div>
+            <div style="font-weight:700; font-size:13.5px;">ƒx Formula &amp; Trick Sheet</div>
+            <div class="panel-sub" id="formulaLevelBadge">Auto-matched · Offline</div>
+          </div>
+          <button type="button" id="btnCloseFormulas" class="btn btn-sm btn-icon">✕</button>
+        </div>
+        <div style="padding:8px 12px; border-bottom:1px solid var(--border);">
+          <select id="formulaChapSelect" class="field-input" style="font-size:12.5px; padding:6px 9px;"></select>
+        </div>
+        <div class="side-pane-body" id="formulasPaneBody" style="flex:1; overflow-y:auto;"></div>
+      </aside>
+
+      <!-- Right Sidebar: Question Palette -->
+      <aside class="palette-pane" id="palettePane">
+        <div class="palette-legend">
+          <div class="legend-item"><span class="legend-dot dot-not-visited" id="cntNotVisited">0</span> Not Visited</div>
+          <div class="legend-item"><span class="legend-dot dot-not-answered" id="cntNotAnswered">0</span> Unanswered</div>
+          <div class="legend-item"><span class="legend-dot dot-answered" id="cntAnswered">0</span> Answered</div>
+          <div class="legend-item"><span class="legend-dot dot-marked" id="cntMarked">0</span> Marked</div>
+          <div class="legend-item" style="grid-column:span 2"><span class="legend-dot dot-answered-marked" id="cntAnsweredMarked">0</span> Answered &amp; Marked</div>
+        </div>
+        <div class="palette-filters" id="paletteFilters">
+          <button type="button" class="chip-sm active" data-pfilter="ALL">All</button>
+          <button type="button" class="chip-sm" data-pfilter="UNANS">Unans</button>
+          <button type="button" class="chip-sm" data-pfilter="MARKED">Marked</button>
+          <button type="button" class="chip-sm" data-pfilter="BM">★</button>
+        </div>
+        <div class="palette-grid-wrap">
+          <div id="paletteGrid" class="palette-grid"></div>
+        </div>
+        <div class="palette-footer">
+          <button type="button" id="btnSubmitFromPalette" class="btn btn-success" style="width:100%;">Submit / Scorecard</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 4: MISTAKE VAULT & SAVED HUB -->
+  <main id="viewVault" class="container view-section hidden">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Mistake Vault &amp; Spaced Repetition</div>
+          <div class="panel-sub">Review due questions, errors, bookmarks, revisit flags, and personal notes</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btnVaultPractice" class="btn btn-primary btn-sm">Practice Filtered →</button>
+          <button type="button" id="btnVaultCbt" class="btn btn-success btn-sm">CBT Test</button>
+        </div>
+      </div>
+
+      <div class="pill-group" id="vaultTabs" style="margin-bottom:14px;">
+        <button type="button" class="pill active" data-vtab="DUE">Due Now (SRS)</button>
+        <button type="button" class="pill" data-vtab="INCORRECT">Incorrect</button>
+        <button type="button" class="pill" data-vtab="BOOKMARKED">Bookmarked</button>
+        <button type="button" class="pill" data-vtab="REVISIT">Needs Revisit</button>
+        <button type="button" class="pill" data-vtab="NOTES">With Notes / Photos</button>
+      </div>
+
+      <div id="vaultReasonStrip" class="reason-strip hidden"></div>
+      <div id="vaultList" class="card-list"></div>
+      <div id="vaultPager" class="pager-row"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 5: ALL 643 QUESTIONS BROWSER -->
+  <main id="viewBrowse" class="container view-section hidden">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">All 643 Questions Browser</div>
+          <div class="panel-sub" id="browseCountLabel">Showing 643 questions</div>
+        </div>
+        <button type="button" id="btnBrowseLaunch" class="btn btn-primary btn-sm">Practice Filtered →</button>
+      </div>
+
+      <div class="browse-filters">
+        <input id="browseSearch" type="search" class="field-input" placeholder="Search keyword, ID (e.g. PYQ_187), formula..." />
+        <select id="browseChapter" class="field-input"><option value="ALL">All Chapters</option></select>
+        <select id="browseSession" class="field-input">
+          <option value="ALL">All Sessions</option>
+          <option value="JAN 2024">Jan 2024</option>
+          <option value="APRIL 2024">Apr 2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+        </select>
+        <select id="browseType" class="field-input">
+          <option value="ALL">All Types</option>
+          <option value="M">MCQ (420)</option>
+          <option value="N">Numerical (223)</option>
+        </select>
+        <select id="browseStatus" class="field-input">
+          <option value="ALL">Any Status</option>
+          <option value="UNATTEMPTED">Unattempted</option>
+          <option value="CORRECT">Correct</option>
+          <option value="INCORRECT">Incorrect</option>
+          <option value="BOOKMARKED">Bookmarked</option>
+        </select>
+      </div>
+
+      <div id="browseGrid" class="browse-grid"></div>
+      <div id="browsePager" class="pager-row"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 6: ANALYTICS & HISTORY -->
+  <main id="viewAnalytics" class="container view-section hidden">
+    <div class="analytics-charts-grid">
+      <section class="panel">
+        <div class="panel-header"><div class="panel-title">7-Day Solving Activity</div><div class="panel-sub" id="an7DaySub">—</div></div>
+        <div id="chart7Day" class="svg-chart-wrap"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-header"><div class="panel-title">Session Coverage &amp; Accuracy</div><div class="panel-sub">2022–2024 PYQs</div></div>
+        <div id="chartSessions" class="svg-chart-wrap"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-header"><div class="panel-title">Mistake Reason Audit</div><div class="panel-sub">Tag errors inside Practice/Review</div></div>
+        <div id="chartReasons" class="svg-chart-wrap"></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:16px;">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Chapter-wise Performance</div>
+          <div class="panel-sub">Click headers to sort · click Drill to attack any chapter</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table sortable" id="anChapterTable">
+          <thead>
+            <tr>
+              <th data-sort="name">Chapter</th>
+              <th data-sort="total">Total</th>
+              <th data-sort="att">Done</th>
+              <th data-sort="cor">Correct</th>
+              <th data-sort="inc">Wrong</th>
+              <th data-sort="acc">Accuracy</th>
+              <th data-sort="avg">Avg Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="anChapterBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:16px;">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Past Sessions &amp; Mock History</div>
+          <div class="panel-sub" id="mockHistorySub">Last 30 submitted sessions</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Mode</th>
+              <th>Questions</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="mockHistoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 7: SCORECARD & REVIEW -->
+  <section id="viewReview" class="container view-section hidden">
+    <div class="score-hero">
+      <div>
+        <div class="stat-label" id="scoreTitleLabel">Session Scorecard</div>
+        <div class="score-big" id="scoreTotalText">0 / 0</div>
+        <div class="panel-sub" id="scoreSubText" style="margin-top:6px;">Accuracy: — · Time: —</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btnRetryIncorrect" class="btn btn-amber">Retry Incorrect</button>
+        <button type="button" id="btnBookmarkWrong" class="btn">★ Bookmark All Wrong</button>
+        <button type="button" id="btnBackFromReview" class="btn btn-primary">← Back to Dashboard</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="reviewMetricCards"></div>
+
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-header"><div class="panel-title">Chapter-wise Breakdown</div></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr><th>Chapter</th><th>Total</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Accuracy</th><th>Avg Time</th></tr>
+          </thead>
+          <tbody id="chapterBreakdownBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Question-by-Question Review</div>
+        <div class="pill-group" id="reviewFilterPills">
+          <button type="button" class="pill active" data-rfilter="ALL">All</button>
+          <button type="button" class="pill" data-rfilter="INCORRECT">Incorrect</button>
+          <button type="button" class="pill" data-rfilter="CORRECT">Correct</button>
+          <button type="button" class="pill" data-rfilter="UNATTEMPTED">Unattempted</button>
+          <button type="button" class="pill" data-rfilter="BOOKMARKED">Bookmarked</button>
+        </div>
+      </div>
+      <div id="reviewQList" class="card-list"></div>
+    </div>
+  </section>
+
+  <!-- Floating Focus Timer & Ambient Audio Widget -->
+  <div id="focusWidget" class="focus-widget hidden">
+    <div class="focus-head">
+      <strong>Focus Studio</strong>
+      <button type="button" id="btnFocusClose" class="btn btn-sm btn-icon">✕</button>
+    </div>
+    <div class="focus-clock" id="focusClock">25:00</div>
+    <div class="btn-row" style="justify-content:center; margin-bottom:10px;">
+      <button type="button" class="chip-sm active" data-fmin="25">25m</button>
+      <button type="button" class="chip-sm" data-fmin="45">45m</button>
+      <button type="button" class="chip-sm" data-fmin="60">60m</button>
+      <button type="button" class="chip-sm" data-fmin="0">Stopwatch</button>
+    </div>
+    <div class="btn-row" style="justify-content:center; margin-bottom:12px;">
+      <button type="button" id="btnFocusStart" class="btn btn-primary btn-sm">Start</button>
+      <button type="button" id="btnFocusPlus5" class="btn btn-sm">+5m</button>
+      <button type="button" id="btnFocusReset" class="btn btn-sm">Reset</button>
+    </div>
+    <div class="filter-label" style="margin-bottom:6px;">Ambient Sound (Offline Web Audio)</div>
+    <div class="pill-group" id="ambPills" style="margin-bottom:8px;">
+      <button type="button" class="chip-sm active" data-amb="off">Off</button>
+      <button type="button" class="chip-sm" data-amb="rain">Soft Rain</button>
+      <button type="button" class="chip-sm" data-amb="brown">Brown</button>
+      <button type="button" class="chip-sm" data-amb="white">White</button>
+      <button type="button" class="chip-sm" data-amb="40hz">40Hz Hum</button>
+    </div>
+    <input type="range" id="ambVol" min="0" max="100" value="30" style="width:100%;" title="Ambient volume" />
+  </div>
+
+  <!-- MODALS -->
+  <!-- Theme Picker Modal -->
+  <div id="themeModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header">
+        <div>
+          <div class="panel-title">Theme &amp; Experience</div>
+          <div class="panel-sub">Instant offline theme switching</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-close="themeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="theme-grid" id="themeGrid"></div>
+        <div class="settings-row">
+          <label class="toggle-line"><input type="checkbox" id="chkSfx" /> Subtle UI &amp; answer sound chimes (Web Audio)</label>
+          <label class="toggle-line"><input type="checkbox" id="chkAutoNext" /> Auto-advance 1s after checking correct answer (Practice)</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup & Data Modal -->
+  <div id="backupModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-header">
+        <div>
+          <div class="panel-title">Backup, Restore &amp; Settings</div>
+          <div class="panel-sub">Saved locally in browser storage + IndexedDB</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-close="backupModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="btn-row" style="margin-bottom:14px;">
+          <button type="button" id="btnExportJson" class="btn btn-primary btn-sm">⬇ Export JSON Backup</button>
+          <button type="button" id="btnExportCsv" class="btn btn-sm">⬇ Export Attempts CSV</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            ⬆ Import JSON
+            <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+        <label class="toggle-line" style="margin-bottom:16px;"><input type="checkbox" id="chkIncludePhotos" /> Include saved photo solutions in JSON backup (larger file)</label>
+        <div class="inline-controls" style="margin-bottom:16px;">
+          <div>
+            <label class="filter-label" for="inpGoal">Daily Q Target</label>
+            <input id="inpGoal" type="number" min="1" max="200" value="25" class="field-input" />
+          </div>
+          <div>
+            <label class="filter-label" for="inpExamDate">JEE Main Target Date</label>
+            <input id="inpExamDate" type="date" class="field-input" value="2027-01-01" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
+          <button type="button" id="btnSaveGoals" class="btn btn-success btn-sm">Save Goals</button>
+          <button type="button" id="btnResetAll" class="btn btn-danger btn-sm">Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Merge/Replace Choice Modal -->
+  <div id="importChoiceModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <div class="panel-title">Restore Backup?</div>
+        <button type="button" class="btn btn-sm" data-close="importChoiceModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="panel-sub" id="importPreviewText" style="margin-bottom:16px; font-size:13px;"></p>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" id="btnImportMerge" class="btn btn-primary">Merge (Keep Both)</button>
+          <button type="button" id="btnImportReplace" class="btn btn-danger">Replace All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal (from Review / Vault / Browse) -->
+  <div id="reviewVideoModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:780px;">
+      <div class="modal-header">
+        <div>
+          <div class="panel-title" id="modalVideoTitle">Video Solution</div>
+          <div class="panel-sub" id="modalVideoSub">Starts at 00:00</div>
+        </div>
+        <div class="btn-row">
+          <a id="modalVideoExt" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open on YouTube ↗</a>
+          <button type="button" id="btnCloseReviewVideo" class="btn btn-sm">✕</button>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe id="modalVideoIframe" src="" title="Video Solution" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <div class="panel-title">Submit Test?</div>
+        <button type="button" class="btn btn-sm" data-close="submitConfirmModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="panel-sub" style="margin-bottom:12px;">Check your summary before submitting:</p>
+        <div id="submitSummaryStats" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;"></div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn" data-close="submitConfirmModal">Resume Test</button>
+          <button type="button" id="btnConfirmSubmit" class="btn btn-success">Confirm Submit →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Formula Sheet Modal -->
+  <div id="formulasModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="modal-header">
+        <div>
+          <div class="panel-title">ƒx 20-Chapter Formula &amp; Trick Sheet</div>
+          <div class="panel-sub">High-ROI JEE Main Maths cheat sheet (100% offline)</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-close="formulasModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <select id="formulaModalSelect" class="field-input" style="margin-bottom:12px;"></select>
+        <div id="formulaModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-header">
+        <div class="panel-title">Keyboard Shortcuts</div>
+        <button type="button" class="btn btn-sm" data-close="shortcutsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-grid">
+          <div><kbd>1–4</kbd> / <kbd>A–D</kbd></div><div>Select MCQ option</div>
+          <div><kbd>Enter</kbd></div><div>Check answer (Practice) / Save &amp; Next</div>
+          <div><kbd>→</kbd> / <kbd>←</kbd></div><div>Save &amp; Next / Previous</div>
+          <div><kbd>M</kbd></div><div>Mark for Review &amp; Next</div>
+          <div><kbd>C</kbd></div><div>Clear response</div>
+          <div><kbd>B</kbd></div><div>Toggle Bookmark</div>
+          <div><kbd>R</kbd></div><div>Toggle Needs Revisit</div>
+          <div><kbd>V</kbd></div><div>Toggle Video Solution</div>
+          <div><kbd>S</kbd></div><div>Toggle Scratchpad Canvas</div>
+          <div><kbd>G</kbd></div><div>Toggle Chapter Formula Sheet</div>
+          <div><kbd>I</kbd></div><div>Cycle Question Card Style</div>
+          <div><kbd>Z</kbd></div><div>Toggle Zen Focus Mode</div>
+          <div><kbd>+</kbd> / <kbd>−</kbd></div><div>Zoom Question Card</div>
+          <div><kbd>?</kbd></div><div>Open Shortcuts Help</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for full-res image inspection -->
+  <div id="lightboxModal" class="modal-backdrop hidden">
+    <div class="lightbox-inner">
+      <button type="button" class="btn btn-sm lightbox-close" data-close="lightboxModal">✕ Close</button>
+      <img id="lightboxImg" src="" alt="Full resolution question" />
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Mode Switch Diagonal Shutter Overlay (Neha Mam <-> Eklavya HWT) -->
+  <div id="hwtShutter" class="hwt-shutter" aria-hidden="true">
+    <div class="hs-band b1"></div>
+    <div class="hs-band b2"></div>
+    <div class="hs-band b3"></div>
+    <div class="hs-stamp" id="hwtShutterStamp">HWT × 500 · EKLAVYA</div>
+  </div>
+
+  <script src="formulas.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="kc_fx/kc_switch.js"></script>
+  <script>
+    (function () {
+      var KEY = 'pyq_hwt_transition';
+      var ov = document.getElementById('hwtShutter');
+      var stamp = document.getElementById('hwtShutterStamp');
+      var btn = document.getElementById('btnSwitchHwt');
+      try {
+        if (sessionStorage.getItem(KEY) === 'to-neha' && ov) {
+          sessionStorage.removeItem(KEY);
+          if (stamp) stamp.textContent = 'Σ NEHA PYQ · 643 Qs';
+          ov.classList.add('to-neha', 'active', 'opening');
+          setTimeout(function () { ov.classList.remove('active', 'opening', 'to-neha'); }, 540);
+        }
+      } catch (e) {}
+      if (btn && ov) {
+        btn.addEventListener('click', function () {
+          try { sessionStorage.setItem(KEY, 'to-hwt'); } catch (e) {}
+          if (stamp) stamp.textContent = 'HWT × 500 · EKLAVYA';
+          ov.classList.remove('to-neha', 'opening');
+          ov.classList.add('active', 'closing');
+          setTimeout(function () { window.location.href = 'hwt/index.html'; }, 380);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
