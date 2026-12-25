@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-qrp-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRP STUDIO · Quizrr Ranker Practice Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="qrp.css" />
+  <link rel="stylesheet" href="pin_feed.css" />
+  <link rel="stylesheet" href="../kc_fx/kc_switch.css" />
+  <link rel="stylesheet" href="../kc_fx/suite_nav.css" />
+  <link rel="stylesheet" href="../kc_fx/flagship_fx.css" />
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="qrp-topbar" id="qrpTopbar">
+    <div class="tb-left">
+      <button type="button" class="qrp-brand" id="btnQrpHome" title="QRP Studio Home">
+        <span class="brand-mark" aria-hidden="true">QRP</span>
+        <span class="brand-copy">
+          <span class="brand-title">QRP STUDIO</span>
+          <span class="brand-sub" id="brandSub">TACTICAL TELEMETRY · 36 SETS</span>
+        </span>
+      </button>
+
+      <nav class="switch-links" aria-label="Suite navigation">
+        <a class="sw-pill" href="../index.html" data-kc-url="../index.html">Hub</a>
+        <a class="sw-pill" href="../maths.html" data-kc-url="../maths.html">Maths PYQ</a>
+        <a class="sw-pill" href="../hwt/index.html" data-kc-url="../hwt/index.html">Non-PYQs</a>
+        <a class="sw-pill" href="../chem/index.html" data-kc-url="../chem/index.html">CHEMGRAM</a>
+        <a class="sw-pill" href="../adv/index.html" data-kc-url="../adv/index.html">ADV</a>
+      </nav>
+    </div>
+
+    <nav class="tb-nav" id="mainNav" aria-label="QRP sections">
+      <button type="button" class="nav-tab active" data-view="dashboard">Sets</button>
+      <button type="button" class="nav-tab" data-view="deck">Deck</button>
+      <button type="button" class="nav-tab" data-view="vault">Vault <span class="nav-pill hidden" id="navMistakeCount">0</span></button>
+      <button type="button" class="nav-tab" data-view="analytics">Telemetry</button>
+    </nav>
+
+    <div class="tb-right">
+      <div class="tb-hud" id="topHud" title="Ranker XP & Streak">
+        <span class="hud-chip hud-streak" id="topStreak">0🔥</span>
+        <span class="hud-chip hud-lvl" id="topLevel">LV 1</span>
+      </div>
+      <button type="button" class="tb-icon-btn" id="btnSfxToggle" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+        <svg id="icoSfxOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+        <svg id="icoSfxOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button type="button" class="tb-btn" id="btnCardTone" title="Toggle Question Card Paper / Soft Dark">Paper</button>
+      <button type="button" class="tb-icon-btn" id="btnShortcuts" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">?</button>
+    </div>
+  </header>
+
+  <!-- DATA STATUS NOTICE (hidden automatically once qrp_questions.js is populated) -->
+  <div class="status-banner hidden" id="extractionBanner" role="status">
+    <span class="sb-dot"></span>
+    <span id="extractionBannerText">Full Sheet Mode active — interactive question slices will activate automatically once <code>qrp_questions.js</code> is ready.</span>
+  </div>
+
+  <!-- VIEW 1: 36-SET COMMAND DASHBOARD -->
+  <main id="viewDash" class="view-shell">
+    <section class="hero-panel">
+      <div class="hero-head">
+        <div class="hero-copy">
+          <div class="hero-kicker">QUIZZR RANKER PACKAGE · PCM TELEMETRY</div>
+          <h1>Train Harder. Grade Instantly.</h1>
+          <p class="hero-sub">36 chapter-grouped Ranker sets with MARKS-app 2-attempt grading, live per-question telemetry, and official answer keys.</p>
+        </div>
+        <div class="rank-badge-card" id="rankBadgeCard">
+          <div class="rb-top">
+            <span class="rb-label" id="rankTitle">CALIBRANT</span>
+            <span class="rb-lvl" id="rankLvl">LV 1</span>
+          </div>
+          <div class="rb-xp-track"><div class="rb-xp-fill" id="rankXpFill"></div></div>
+          <div class="rb-xp-meta">
+            <span id="rankXpText">0 / 120 XP</span>
+            <span id="rankStreakMeta">Best: 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="heroStats">
+        <div class="kpi-card">
+          <span class="kpi-lbl">TOTAL QUESTIONS</span>
+          <strong class="kpi-val" id="kpiTotalQs">—</strong>
+          <span class="kpi-sub" id="kpiTotalSub">36 sets loaded</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">ATTEMPTED</span>
+          <strong class="kpi-val" id="kpiAttempted">0</strong>
+          <span class="kpi-sub" id="kpiAttemptedSub">0% coverage</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">ACCURACY</span>
+          <strong class="kpi-val" id="kpiAccuracy">—</strong>
+          <span class="kpi-sub" id="kpiAccSub">0 ✓ · 0 ✗</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">STREAK / XP</span>
+          <strong class="kpi-val" id="kpiStreakXp">0 / 0</strong>
+          <span class="kpi-sub" id="kpiAvgTime">Avg: — / Q</span>
+        </div>
+        <div class="kpi-card kpi-accent">
+          <span class="kpi-lbl">SETS CROWNED</span>
+          <strong class="kpi-val" id="kpiMastered">0 / 36</strong>
+          <span class="kpi-sub">≥80% solved · ≥70% acc</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-CLICK RANKER DRILLS -->
+    <section class="drills-strip" aria-label="One-click drills">
+      <button type="button" class="drill-btn drill-primary" id="btnDrillRandom15">
+        <span class="db-ico">⚡</span>
+        <span class="db-txt"><strong>Random Ranker 15</strong><small>Unseen graded mix</small></span>
+      </button>
+      <button type="button" class="drill-btn drill-indigo" id="btnDrillDeck">
+        <span class="db-ico">▶</span>
+        <span class="db-txt"><strong>Rapid Deck</strong><small>Vertical snap mode</small></span>
+      </button>
+      <button type="button" class="drill-btn drill-rose" id="btnDrillMistakes">
+        <span class="db-ico">🔥</span>
+        <span class="db-txt"><strong>Mistakes Vault</strong><small id="drillMistakeSub">0 logged misses</small></span>
+      </button>
+      <button type="button" class="drill-btn drill-amber" id="btnDrillSaved">
+        <span class="db-ico">★</span>
+        <span class="db-txt"><strong>Saved</strong><small id="drillSavedSub">0 bookmarked</small></span>
+      </button>
+      <button type="button" class="drill-btn drill-emerald" id="btnDrillWeakest">
+        <span class="db-ico">🎯</span>
+        <span class="db-txt"><strong>Unseen Weakest</strong><small id="drillWeakSub">Smart target 15Q</small></span>
+      </button>
+    </section>
+
+    <!-- FILTERS & SEARCH -->
+    <section class="controls-bar">
+      <div class="filter-row" id="subjFilters" role="tablist">
+        <button type="button" class="f-chip active" data-subj="All">All <span class="fc-n" id="cntAll">36</span></button>
+        <button type="button" class="f-chip" data-subj="Physics">Physics <span class="fc-n" id="cntPhy">12</span></button>
+        <button type="button" class="f-chip" data-subj="Chemistry">Chemistry <span class="fc-n" id="cntChem">12</span></button>
+        <button type="button" class="f-chip" data-subj="Maths">Maths <span class="fc-n" id="cntMath">12</span></button>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="qrpSearch" class="qrp-search" placeholder="Search chapter, topic, or question preview..." autocomplete="off" />
+        <button type="button" class="search-clear hidden" id="btnSearchClear" aria-label="Clear search">✕</button>
+      </div>
+    </section>
+
+    <!-- LIVE QUESTION MATCH BAR (shown while searching questions) -->
+    <div class="match-bar hidden" id="searchMatchBar">
+      <span id="searchMatchText">0 matching questions</span>
+      <div class="match-actions">
+        <button type="button" class="mini-btn cyan" id="btnDrillSearch">▶ Drill Matching Qs</button>
+        <button type="button" class="mini-btn" id="btnDeckSearch">Snap Deck</button>
+      </div>
+    </div>
+
+    <!-- 36 SET CARDS -->
+    <section class="sets-grid" id="setsGrid"></section>
+  </main>
+
+  <!-- VIEW 2: INTERACTIVE CBT ARENA -->
+  <main id="viewArena" class="arena-shell hidden">
+    <!-- LEFT QUESTION PALETTE -->
+    <aside class="palette-pane" id="palettePane" aria-label="Question palette">
+      <div class="pane-head">
+        <div class="ph-left">
+          <span class="ph-title" id="paletteTitle">PALETTE</span>
+          <span class="ph-count" id="paletteProgress">0/0</span>
+        </div>
+        <button type="button" class="icon-mini" id="btnClosePalette" title="Hide palette" aria-label="Hide palette">⟨</button>
+      </div>
+      <div class="pal-prog-bar"><div class="pal-prog-fill" id="palProgFill"></div></div>
+      <div class="pal-filters" id="palFilters">
+        <button type="button" class="pf-chip active" data-pf="all">All</button>
+        <button type="button" class="pf-chip" data-pf="unseen">Unseen</button>
+        <button type="button" class="pf-chip" data-pf="wrong">Wrong</button>
+        <button type="button" class="pf-chip" data-pf="revisit">Flag</button>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <div class="pal-legend">
+        <span><i class="lg-dot unseen"></i>Unseen</span>
+        <span><i class="lg-dot try1"></i>1-Try</span>
+        <span><i class="lg-dot correct"></i>Right</span>
+        <span><i class="lg-dot wrong"></i>Wrong</span>
+        <span><i class="lg-dot revisit"></i>Revisit</span>
+      </div>
+      <div class="pal-foot">
+        <button type="button" class="mini-btn indigo full" id="btnArenaToDeck">▶ Switch to Rapid Deck</button>
+        <button type="button" class="mini-btn full" id="btnFinishSession">Session Summary</button>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE (Interactive Q-by-Q OR Full Sheet Fallback) -->
+    <section class="arena-main" id="arenaMain">
+      <!-- Arena Context Bar -->
+      <div class="arena-topbar">
+        <div class="at-left">
+          <button type="button" class="tb-btn compact" id="btnBackDash">← Sets</button>
+          <button type="button" class="tb-btn compact" id="btnTogglePalette" title="Toggle Question Palette">☰ Palette</button>
+          <div class="at-title-wrap">
+            <strong id="arenaTitle">QRP 01 · Physics</strong>
+            <span id="arenaSub">Q 1 / 30</span>
+          </div>
+        </div>
+        <div class="at-right">
+          <span class="timer-chip" id="qrpTimer" title="Live question timer">00:00</span>
+          <button type="button" class="tb-btn compact" id="btnTimerToggle">Pause</button>
+          <button type="button" class="tb-btn compact" id="btnFullPageToggle" title="Toggle full original page (F)">Full Page (F)</button>
+          <button type="button" class="tb-btn compact" id="btnScratchToggle" title="Open scratchpad (P)">Pad (P)</button>
+          <button type="button" class="tb-btn compact" id="btnToggleKey" title="Open official answer key sheet (A)">Key Sheet (A)</button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE QUESTION MODE -->
+      <div class="cbt-scroll" id="cbtScroll">
+        <div class="cbt-card" id="cbtCard">
+          <!-- Question Meta Strip -->
+          <div class="q-meta-strip">
+            <div class="qm-left">
+              <span class="qm-code" id="qCodeBadge">QRP 01 · Q01</span>
+              <span class="qm-subj" id="qSubjBadge">Physics</span>
+              <span class="qm-chap" id="qChapBadge">Chapter</span>
+            </div>
+            <div class="qm-right">
+              <span class="qm-type" id="qTypeBadge">MCQ</span>
+              <span class="qm-diff" id="qDiffBadge">RANKER</span>
+              <span class="qm-try hidden" id="qTryBadge">1/2</span>
+              <div class="zoom-row">
+                <button type="button" class="z-btn" id="btnZoomOut" title="Zoom out">−</button>
+                <span class="zoom-lbl" id="zoomLbl">100%</span>
+                <button type="button" class="z-btn" id="btnZoomIn" title="Zoom in">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cropped Question Image Stage -->
+          <div class="q-img-stage" id="qImgStage"></div>
+
+          <!-- Grading Panel -->
+          <div class="grade-panel" id="gradePanel">
+            <!-- MCQ / Multi Options -->
+            <div class="opt-grid" id="optGrid"></div>
+
+            <!-- Numerical Input + Keypad -->
+            <div class="num-panel hidden" id="numPanel">
+              <div class="num-input-row">
+                <input type="text" inputmode="decimal" id="numInput" class="num-input" placeholder="Enter numerical answer (e.g. 12 or 3.5)" autocomplete="off" />
+                <button type="button" class="btn-submit" id="btnNumSubmit">Check (Enter)</button>
+                <button type="button" class="tb-btn compact" id="btnKeypadToggle" title="Toggle on-screen keypad">⌨</button>
+              </div>
+              <div class="num-keypad hidden" id="numKeypad">
+                <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="back">⌫</button>
+                <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="-">−</button>
+                <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k=".">.</button>
+                <button type="button" data-k="0" class="span-2">0</button><button type="button" data-k="clear" class="span-2">Clear</button>
+              </div>
+            </div>
+
+            <!-- Multi-check submit row -->
+            <div class="multi-submit-row hidden" id="multiSubmitRow">
+              <span class="ms-hint">Toggle all correct options, then check.</span>
+              <button type="button" class="btn-submit" id="btnMultiSubmit">Check Selection (Enter)</button>
+            </div>
+
+            <!-- Self-Grade fallback (when hasKey is false) -->
+            <div class="self-grade-row hidden" id="selfGradeRow">
+              <span class="sg-hint">Official key not auto-parsed for this item — check <strong>Key Sheet (A)</strong> and self-grade:</span>
+              <div class="sg-btns">
+                <button type="button" class="sg-btn ok" id="btnSelfGot">✓ Got It</button>
+                <button type="button" class="sg-btn miss" id="btnSelfMiss">✗ Missed</button>
+              </div>
+            </div>
+
+            <!-- Verdict / Feedback Banner -->
+            <div class="feedback-bar hidden" id="feedbackBar"></div>
+
+            <!-- Auxiliary check / reveal row -->
+            <div class="grade-aux-row">
+              <button type="button" class="btn-submit" id="btnCheckAnswer">Check Answer (Enter)</button>
+              <button type="button" class="tb-btn compact" id="btnRevealAns">Reveal Key</button>
+              <button type="button" class="tb-btn compact" id="btnResetQ">Reset Q</button>
+            </div>
+          </div>
+
+          <!-- Utility Tools + 1-line Takeaway Note -->
+          <div class="q-tools-bar">
+            <div class="qt-btns">
+              <button type="button" class="tool-btn" id="btnBookmark" title="Bookmark question (B)">☆ Save <kbd>B</kbd></button>
+              <button type="button" class="tool-btn" id="btnRevisit" title="Flag for revisit (R)">⚑ Revisit <kbd>R</kbd></button>
+            </div>
+            <div class="note-wrap">
+              <input type="text" id="qNoteInput" class="note-input" maxlength="220" placeholder="1-line takeaway note (auto-saved)..." />
+              <span class="note-saved hidden" id="noteSavedTag">Saved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL SHEET FALLBACK MODE (shown when viewing full PDF pages or when qrp_questions.js absent) -->
+      <div class="sheet-scroll hidden" id="sheetScroll">
+        <div class="sheet-toolbar">
+          <span id="sheetLbl">Full Question Sheet</span>
+          <div class="sheet-tools">
+            <button type="button" class="tb-btn compact" id="btnSheetMarkDone">Mark Done</button>
+            <button type="button" class="tb-btn compact" id="btnSheetToArena">Interactive Qs</button>
+          </div>
+        </div>
+        <div class="pages-wrap" id="qPagesWrap"></div>
+      </div>
+
+      <!-- Arena Footer Navigation -->
+      <div class="arena-footer" id="arenaFooter">
+        <button type="button" class="nav-q-btn" id="btnPrevQ">← Prev <kbd>J</kbd></button>
+        <div class="af-mid">
+          <span id="afStatus">0 solved · 0 wrong</span>
+          <button type="button" class="mini-btn" id="btnSkipQ">Skip</button>
+        </div>
+        <button type="button" class="nav-q-btn primary" id="btnNextQ">Next → <kbd>K</kbd></button>
+      </div>
+    </section>
+
+    <!-- RIGHT OFFICIAL ANSWER KEY SHEET DRAWER -->
+    <aside class="key-drawer hidden" id="paneA" aria-label="Official answer key sheet">
+      <div class="pane-head">
+        <div class="ph-left">
+          <span class="ph-title">OFFICIAL ANSWER KEY</span>
+          <span class="key-ans-chip hidden" id="keyAnsChip">ANS: —</span>
+        </div>
+        <button type="button" class="icon-mini" id="btnHideKey" title="Close key sheet (Esc)" aria-label="Close key sheet">✕</button>
+      </div>
+      <div class="pages-scroll" id="aPagesWrap"></div>
+    </aside>
+  </main>
+
+  <!-- VIEW 3: RAPID RANKER DECK (Reels-style vertical focus snap mode) -->
+  <main id="viewDeck" class="deck-shell hidden">
+    <div class="deck-top">
+      <div class="deck-prog-bar" id="deckSegBar"></div>
+      <div class="deck-hud-row">
+        <div class="dh-left">
+          <button type="button" class="tb-btn compact" id="btnDeckBack">← Sets</button>
+          <span class="dh-count" id="deckCount">1 / 15</span>
+          <span class="dh-code" id="deckCodeBadge">QRP 01 · Q01</span>
+          <span class="dh-chap" id="deckChapBadge">Chapter</span>
+        </div>
+        <div class="dh-right">
+          <span class="hud-chip hud-streak" id="deckStreak">0🔥</span>
+          <span class="hud-chip hud-xp" id="deckXp">+0 XP</span>
+          <span class="timer-chip" id="deckTimer">00:00</span>
+          <button type="button" class="tb-btn compact" id="btnDeckToArena">Arena View</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck-stage">
+      <button type="button" class="deck-side-nav" id="btnDeckPrev" title="Previous card (J / ↑)" aria-label="Previous card">↑</button>
+
+      <article class="deck-card" id="deckCard">
+        <div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>
+        <div class="dc-head">
+          <div class="dc-badges">
+            <span class="qm-subj" id="deckSubjBadge">Physics</span>
+            <span class="qm-type" id="deckTypeBadge">MCQ</span>
+            <span class="qm-diff" id="deckDiffBadge">RANKER</span>
+            <span class="qm-try hidden" id="deckTryBadge">1/2</span>
+          </div>
+          <div class="dc-tools">
+            <button type="button" class="icon-mini" id="btnDeckFullPage" title="Toggle Full Page (F)">⤢</button>
+            <button type="button" class="icon-mini" id="btnDeckBookmark" title="Bookmark (B)">☆</button>
+            <button type="button" class="icon-mini" id="btnDeckRevisit" title="Revisit (R)">⚑</button>
+            <button type="button" class="icon-mini" id="btnDeckPad" title="Scratchpad (P)">✎</button>
+            <button type="button" class="icon-mini" id="btnDeckKey" title="Answer Key Sheet (A)">K</button>
+          </div>
+        </div>
+
+        <div class="deck-img-wrap" id="deckImgWrap"></div>
+
+        <div class="deck-grade">
+          <div class="opt-grid deck-opts" id="deckOptGrid"></div>
+
+          <div class="num-panel hidden" id="deckNumPanel">
+            <div class="num-input-row">
+              <input type="text" inputmode="decimal" id="deckNumInput" class="num-input" placeholder="Answer..." autocomplete="off" />
+              <button type="button" class="btn-submit" id="btnDeckNumSubmit">Check</button>
+            </div>
+          </div>
+
+          <div class="multi-submit-row hidden" id="deckMultiRow">
+            <span class="ms-hint">Pick all correct, then check.</span>
+            <button type="button" class="btn-submit" id="btnDeckMultiSubmit">Check</button>
+          </div>
+
+          <div class="self-grade-row hidden" id="deckSelfGradeRow">
+            <span class="sg-hint">Self-grade via Key Sheet:</span>
+            <div class="sg-btns">
+              <button type="button" class="sg-btn ok" id="btnDeckSelfGot">✓ Got It</button>
+              <button type="button" class="sg-btn miss" id="btnDeckSelfMiss">✗ Missed</button>
+            </div>
+          </div>
+
+          <div class="feedback-bar hidden" id="deckFeedbackBar"></div>
+        </div>
+
+        <div class="deck-hint-row">
+          <span>Keys: <kbd>A–D</kbd> answer · <kbd>Enter</kbd> check/next · <kbd>↑/↓</kbd> or <kbd>J/K</kbd> snap</span>
+          <button type="button" class="mini-btn" id="btnDeckReveal">Reveal</button>
+        </div>
+      </article>
+
+      <button type="button" class="deck-side-nav" id="btnDeckNext" title="Next card (K / ↓)" aria-label="Next card">↓</button>
+    </div>
+
+    <div class="deck-bottom-bar">
+      <button type="button" class="tb-btn compact" id="btnDeckPrevMob">↑ Prev</button>
+      <button type="button" class="mini-btn cyan" id="btnDeckReshuffle">↻ New 15 Mix</button>
+      <button type="button" class="tb-btn compact" id="btnDeckNextMob">Next ↓</button>
+    </div>
+  </main>
+
+  <!-- VIEW 4: MISTAKES VAULT / SAVED / REVISIT / NOTES -->
+  <main id="viewVault" class="view-shell hidden">
+    <section class="vault-head">
+      <div>
+        <div class="hero-kicker">REVIEW QUEUE &amp; ERROR LOG</div>
+        <h2 id="vaultHeading">Mistakes Vault</h2>
+      </div>
+      <div class="vault-cta">
+        <button type="button" class="mini-btn cyan" id="btnVaultDrill">▶ Drill Filtered</button>
+        <button type="button" class="mini-btn indigo" id="btnVaultDeck">Snap Deck</button>
+        <button type="button" class="mini-btn" id="btnVaultToggleAns">Show Answers</button>
+      </div>
+    </section>
+
+    <div class="vault-tabs" id="vaultTabs">
+      <button type="button" class="v-tab active" data-vt="mistakes">Mistakes <span class="vc" id="vcMistakes">0</span></button>
+      <button type="button" class="v-tab" data-vt="saved">Saved <span class="vc" id="vcSaved">0</span></button>
+      <button type="button" class="v-tab" data-vt="revisit">Revisit <span class="vc" id="vcRevisit">0</span></button>
+      <button type="button" class="v-tab" data-vt="notes">Notes <span class="vc" id="vcNotes">0</span></button>
+    </div>
+
+    <div class="controls-bar">
+      <div class="filter-row" id="vaultSubjFilters">
+        <button type="button" class="f-chip active" data-vsubj="All">All</button>
+        <button type="button" class="f-chip" data-vsubj="Physics">Physics</button>
+        <button type="button" class="f-chip" data-vsubj="Chemistry">Chemistry</button>
+        <button type="button" class="f-chip" data-vsubj="Maths">Maths</button>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="vaultSearch" class="qrp-search" placeholder="Filter by chapter, set, or note..." />
+      </div>
+    </div>
+
+    <!-- Date filter chips (for Mistakes tab) -->
+    <div class="date-chips-row" id="vaultDateChips"></div>
+
+    <section class="vault-grid" id="vaultGrid"></section>
+  </main>
+
+  <!-- VIEW 5: ANALYTICS & SHAREABLE RANKER CARD -->
+  <main id="viewAnalytics" class="view-shell hidden">
+    <section class="vault-head">
+      <div>
+        <div class="hero-kicker">TELEMETRY &amp; DIAGNOSTICS</div>
+        <h2>Performance Radar</h2>
+      </div>
+      <div class="vault-cta">
+        <button type="button" class="mini-btn cyan" id="btnExportPngTop">Export PNG Card</button>
+        <button type="button" class="mini-btn" id="btnExportJson">Export JSON</button>
+        <button type="button" class="mini-btn" id="btnImportJson">Import JSON</button>
+        <button type="button" class="mini-btn danger" id="btnResetAll">Reset Data</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+      </div>
+    </section>
+
+    <!-- Subject Accuracy & Speed Cards -->
+    <section class="subj-radar-grid" id="subjRadarGrid"></section>
+
+    <section class="analytics-split">
+      <!-- Speed vs Accuracy Quadrant (Pure SVG) -->
+      <div class="panel-card">
+        <div class="pc-head">
+          <div>
+            <h3>Speed vs Accuracy Quadrant</h3>
+            <p class="pc-sub">Each node is a QRP set with ≥1 attempt. Hover or click to launch.</p>
+          </div>
+          <div class="quad-legend">
+            <span><i class="lg-dot phy"></i>Phy</span>
+            <span><i class="lg-dot chem"></i>Chem</span>
+            <span><i class="lg-dot math"></i>Math</span>
+          </div>
+        </div>
+        <div class="quad-wrap" id="quadrantWrap"></div>
+        <div class="quad-tooltip hidden" id="quadTooltip"></div>
+      </div>
+
+      <!-- Shareable Ranker Progress Card -->
+      <div class="panel-card">
+        <div class="pc-head">
+          <div>
+            <h3>Shareable Ranker Card</h3>
+            <p class="pc-sub">Snapshot of your level, accuracy, streak, and crowned sets.</p>
+          </div>
+          <button type="button" class="mini-btn cyan" id="btnDownloadCard">↓ Download PNG</button>
+        </div>
+        <div class="share-canvas-wrap">
+          <canvas id="rankerCardCanvas" width="1200" height="630"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter Telemetry Table -->
+    <section class="panel-card">
+      <div class="pc-head">
+        <div>
+          <h3>Chapter Accuracy &amp; Speed</h3>
+          <p class="pc-sub">Pinpoint slow grinds and careless traps across all 36 sets.</p>
+        </div>
+        <div class="filter-row" id="chapSortBar">
+          <button type="button" class="f-chip active" data-csort="weakest">Weakest</button>
+          <button type="button" class="f-chip" data-csort="slowest">Slowest</button>
+          <button type="button" class="f-chip" data-csort="volume">Most Done</button>
+          <button type="button" class="f-chip" data-csort="best">Sharpest</button>
+        </div>
+      </div>
+      <div class="chap-bars-wrap" id="chapBarsWrap"></div>
+    </section>
+
+    <!-- Local Storage Info -->
+    <section class="backup-strip">
+      <span>Storage key: <code>qrp_studio_v2</code> (isolated from Maths PYQ, Non-PYQs, CHEMGRAM, and ADV).</span>
+      <span id="backupStatus">Ready</span>
+    </section>
+  </main>
+
+  <!-- SCRATCHPAD OVERLAY (P) -->
+  <div class="scratch-overlay hidden" id="scratchOverlay" aria-label="Drawing scratchpad">
+    <div class="scratch-bar" id="scratchBar">
+      <div class="sb-group">
+        <strong class="sb-title">SCRATCHPAD</strong>
+        <button type="button" class="swatch active" data-color="#22d3ee" style="--sw:#22d3ee" title="Cyan"></button>
+        <button type="button" class="swatch" data-color="#f8fafc" style="--sw:#f8fafc" title="White"></button>
+        <button type="button" class="swatch" data-color="#818cf8" style="--sw:#818cf8" title="Indigo"></button>
+        <button type="button" class="swatch" data-color="#fb7185" style="--sw:#fb7185" title="Rose"></button>
+      </div>
+      <div class="sb-group">
+        <button type="button" class="pad-btn active" data-size="2.5">Fine</button>
+        <button type="button" class="pad-btn" data-size="5">Med</button>
+        <button type="button" class="pad-btn" data-size="10">Bold</button>
+        <button type="button" class="pad-btn" id="btnPadEraser">Eraser</button>
+        <button type="button" class="pad-btn" id="btnPadGrid">Grid</button>
+        <button type="button" class="pad-btn" id="btnPadUndo">Undo</button>
+        <button type="button" class="pad-btn danger" id="btnPadClear">Clear</button>
+        <button type="button" class="pad-btn" id="btnPadClose">✕ Esc</button>
+      </div>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lb-bar">
+      <span id="lbCaption">Question Preview</span>
+      <div class="lb-tools">
+        <button type="button" class="tb-btn compact" id="btnLbZoomOut">−</button>
+        <span class="zoom-lbl" id="lbZoomLbl">100%</span>
+        <button type="button" class="tb-btn compact" id="btnLbZoomIn">+</button>
+        <button type="button" class="tb-btn compact" id="btnLbClose">✕ Esc</button>
+      </div>
+    </div>
+    <div class="lb-body" id="lbBody">
+      <img id="lbImg" src="" alt="Expanded view" />
+    </div>
+  </div>
+
+  <!-- KEYBOARD SHORTCUTS MODAL -->
+  <div class="modal-backdrop hidden" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <div class="modal-card">
+      <div class="mc-head">
+        <h3>Keyboard Shortcuts</h3>
+        <button type="button" class="icon-mini" id="btnCloseShortcuts">✕</button>
+      </div>
+      <div class="sc-grid">
+        <div><kbd>A</kbd>–<kbd>D</kbd></div><div>Select / toggle option (or open Key Sheet on Num/Solved)</div>
+        <div><kbd>1</kbd>–<kbd>4</kbd></div><div>Alternate option select</div>
+        <div><kbd>Enter</kbd></div><div>Check answer (or advance if solved)</div>
+        <div><kbd>J</kbd> / <kbd>←</kbd> / <kbd>↑</kbd></div><div>Previous question / card</div>
+        <div><kbd>K</kbd> / <kbd>→</kbd> / <kbd>↓</kbd></div><div>Next question / card</div>
+        <div><kbd>A</kbd> / <kbd>⇧A</kbd></div><div>Toggle Official Answer Key Sheet</div>
+        <div><kbd>P</kbd></div><div>Toggle Scratchpad canvas</div>
+        <div><kbd>B</kbd></div><div>Toggle Bookmark / Save</div>
+        <div><kbd>R</kbd></div><div>Toggle Revisit flag</div>
+        <div><kbd>F</kbd></div><div>Toggle Full Page original scan</div>
+        <div><kbd>?</kbd></div><div>Toggle this shortcuts guide</div>
+        <div><kbd>Esc</kbd></div><div>Close lightbox, scratchpad, key drawer, or modal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESSION SUMMARY MODAL -->
+  <div class="modal-backdrop hidden" id="summaryModal" role="dialog" aria-modal="true" aria-label="Session summary">
+    <div class="modal-card">
+      <div class="mc-head">
+        <h3 id="sumTitle">Session Complete</h3>
+        <button type="button" class="icon-mini" id="btnCloseSummary">✕</button>
+      </div>
+      <div class="sum-kpis" id="sumKpis"></div>
+      <div class="sum-actions">
+        <button type="button" class="mini-btn cyan" id="btnSumDrillMiss">🔥 Drill Session Misses</button>
+        <button type="button" class="mini-btn indigo" id="btnSumDeck">▶ Replay in Deck</button>
+        <button type="button" class="mini-btn" id="btnSumDash">Back to Sets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div class="modal-backdrop hidden" id="resetModal" role="dialog" aria-modal="true" aria-label="Confirm reset">
+    <div class="modal-card modal-sm">
+      <div class="mc-head">
+        <h3>Reset QRP Studio Data?</h3>
+        <button type="button" class="icon-mini" id="btnCancelReset">✕</button>
+      </div>
+      <p class="mc-copy">This clears all attempts, mistakes, bookmarks, notes, streak, and XP in <code>qrp_studio_v2</code>. Other apps in the suite are untouched.</p>
+      <div class="sum-actions">
+        <button type="button" class="mini-btn" id="btnCancelReset2">Cancel</button>
+        <button type="button" class="mini-btn danger" id="btnConfirmReset">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- DATA SCRIPTS: Full Sheet fallback + Interactive Question Slices -->
+  <script src="covers_manifest.js"></script>
+  <script src="qrp_data.js"></script>
+  <script src="qrp_questions.js"></script>
+  <script src="qrp.js"></script>
+  <script src="pin_feed.js"></script>
+  <script src="../kc_fx/kc_switch.js"></script>
+  <script src="../kc_fx/suite_nav.js"></script>
+  <script src="../kc_fx/flagship_fx.js"></script>
+</body>
+</html>

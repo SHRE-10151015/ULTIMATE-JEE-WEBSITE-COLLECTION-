@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="chem.css" />
   <link rel="stylesheet" href="../kc_fx/kc_switch.css" />
+  <link rel="stylesheet" href="../kc_fx/suite_nav.css" />
 </head>
 <body>
   <!-- Stand Awakening ambient atmospheric layer (pure CSS driven by data-stand="0..3") -->
@@ -30,7 +31,7 @@
         </span>
         <span class="ig-logo-word">CHEMGRAM</span>
       </div>
-      <button type="button" class="kc-trigger" id="btnKcToMaths" aria-label="Maths" onclick="KC_SKIP('../index.html')">
+      <button type="button" class="kc-trigger" id="btnKcToMaths" aria-label="Maths" onclick="KC_SKIP('../maths.html')">
         <span class="kc-glyph" style="font-weight:800;font-size:15px;line-height:1;">Σ</span>
       </button>
     </div>
@@ -140,7 +141,7 @@
   <header class="mobile-top">
     <span class="ig-logo-word">CHEMGRAM</span>
     <div class="mobile-top-actions">
-      <button type="button" class="kc-trigger" aria-label="Maths" onclick="KC_SKIP('../index.html')">
+      <button type="button" class="kc-trigger" aria-label="Maths" onclick="KC_SKIP('../maths.html')">
         <span class="kc-glyph" style="font-weight:800;font-size:14px;line-height:1;">Σ</span>
       </button>
       <button type="button" class="icon-btn" id="btnMobileSearch" aria-label="Search chapters">
@@ -247,7 +248,7 @@
         </div>
 
         <div class="rail-foot">
-          <a href="../index.html">Σ Neha Maths 643</a> · <a href="../hwt/index.html">HWT Maths 500</a>
+          <a href="../index.html">HUB</a> · <a href="../maths.html">Maths 643</a> · <a href="../hwt/index.html">Non-PYQs</a>
           <div style="margin-top:6px;">Synced with <code>jee_chem_hwt_cbt_state_v1</code></div>
         </div>
       </aside>
@@ -465,8 +466,11 @@
         <div class="menu-row">
           <div><strong>Switch Subject App</strong><div class="muted-sm">Jump cleanly to your Maths studios</div></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="ig-btn ig-btn-ghost ig-btn-sm" href="../index.html">MATHS TOP PYQ</a>
+            <a class="ig-btn ig-btn-ghost ig-btn-sm" href="../index.html">HUB</a>
+            <a class="ig-btn ig-btn-ghost ig-btn-sm" href="../maths.html">MATHS TOP PYQ</a>
             <a class="ig-btn ig-btn-ghost ig-btn-sm" href="../hwt/index.html">HIGH WEIGHTAGE NON-PYQs</a>
+            <a class="ig-btn ig-btn-ghost ig-btn-sm" href="../adv/index.html">ADVANCED STUDIO</a>
+            <a class="ig-btn ig-btn-ghost ig-btn-sm" href="../qrp/index.html">QRP STUDIO</a>
           </div>
         </div>
         <div class="menu-row">
@@ -553,5 +557,6 @@
   <script src="fsrs_engine.js"></script>
   <script src="chem.js"></script>
   <script src="../kc_fx/kc_switch.js"></script>
+  <script src="../kc_fx/suite_nav.js"></script>
 </body>
 </html>

@@ -1,0 +1,217 @@
+/* =========================================================
+   ADVANCED STUDIO — SHINKAI COASTAL SKY PIXEL RPG THEME
+   Palette sampled directly from user's railway-crossing photo:
+   - Deep Cerulean Sky (#16538e) · Night Slate (#0f1a2b)
+   - Cloud Aqua Mist (#7fd4f5)   · Cloud White (#e6f7ff)
+   - Sunlit Cliff Gold (#d8c37c) · Sage Moss (#79a463)
+   - Rail Signal Coral (#e85d68) · Rail Iron (#243247)
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap');
+
+:root,
+[data-adv-theme="obsidian"] {
+  --px-font: "Silkscreen", "JetBrains Mono", Consolas, monospace;
+  --px-body: "VT323", "JetBrains Mono", Consolas, monospace;
+  --sky-deep: #0f1b2e;
+  --sky-mid: #1a3759;
+  --sky-hi: #3c6ea3;
+  --aqua: #7fd4f5;
+  --aqua-dk: #2a8cb8;
+  --cloud: #e6f7ff;
+  --cliff-gold: #e2cb80;
+  --cliff-dk: #9c823b;
+  --sage: #79a463;
+  --sage-dk: #456835;
+  --signal: #e85d68;
+  --signal-dk: #a02e38;
+  --panel: rgba(20, 32, 50, 0.86);
+  --panel-2: rgba(26, 44, 68, 0.9);
+  --text: #eaf6ff;
+  --text-2: #a8cde8;
+  --text-3: #6e95b5;
+  --mono: "Silkscreen", "JetBrains Mono", monospace;
+}
+
+/* Crisp inline SVG Pixel RPG Mouse Cursor */
+html, body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M2 2h3v3h3v3h3v3h3v3h-5v-2h-2v2H5v2H2V2z' fill='%23070d16'/%3E%3Cpath d='M3 3h2v2h2v2h2v2h2v2H8v-1H6v2H4V3z' fill='%237fd4f5'/%3E%3Crect x='3' y='3' width='2' height='2' fill='%23e6f7ff'/%3E%3C/svg%3E") 2 2, auto !important;
+}
+button, a, .opt-btn, .pal-btn, .subj-row, .f-chip, .nav-tab {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M6 2h4v4h4v3h2v6h-2v3H6v-3H4v-5h2V2z' fill='%23070d16'/%3E%3Cpath d='M7 3h2v5h4v2h2v4h-2v2H7v-2H5v-3h2V3z' fill='%23e2cb80'/%3E%3C/svg%3E") 7 2, pointer !important;
+}
+
+/* Subtle dark 1080p wallpaper peeking cleanly through sky pixel-grid */
+body {
+  background-color: #090e17 !important;
+  background-image:
+    linear-gradient(rgba(127,212,245,0.03) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(127,212,245,0.03) 2px, transparent 2px) !important;
+  background-size: 28px 28px !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: var(--text) !important;
+}
+body[data-fx-studio="adv"] .fx-bg-layer,
+body[data-fx-studio="adv"] .fx-bg-tint {
+  display: none !important;
+}
+/* Strict crisp 0px Pixel RPG blocks */
+.adv-topbar, .tb-nav, .nav-tab, .adv-hero, .paper-card, .subj-row,
+.stat-cell, .drill-btn, .f-chip, .tb-btn, .tb-icon-btn, .sw-pill,
+.pal-btn, .q-pill, .opt-btn, .btn-check, #btnCheckAns, .mode-pill,
+.timer-chip, .an-card, .vault-card, .brand-mark, .modal-card, .sol-drawer {
+  border-radius: 0 !important;
+}
+.adv-hero::before, .paper-card::before, .kpi-card::before,
+.paper-card::after, .kpi-card::after { display: none !important; }
+
+/* Ultra-translucent Pixel Glass so the vivid pixel-art sky is the HERO! */
+.adv-hero, .paper-card, .stat-cell, .an-card, .vault-card, .modal-card {
+  background: rgba(9, 20, 36, 0.44) !important;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: 2px solid rgba(230, 247, 255, 0.35) !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.28),
+    inset -2px -2px 0 rgba(6, 14, 26, 0.48),
+    0 6px 0 rgba(6, 12, 22, 0.55) !important;
+  text-shadow: 0 2px 6px rgba(4, 10, 20, 0.85);
+}
+.adv-hero {
+  background: linear-gradient(180deg, rgba(10, 26, 48, 0.32) 0%, rgba(8, 18, 34, 0.62) 100%) !important;
+  margin-top: 26vh !important;
+  padding: 18px 22px !important;
+}
+.adv-topbar {
+  background: rgba(9, 19, 34, 0.52) !important;
+  backdrop-filter: blur(6px);
+}
+@media (min-width: 901px) {
+  .adv-topbar .tb-nav {
+    background: rgba(9, 19, 34, 0.52) !important;
+    backdrop-filter: blur(6px);
+  }
+}
+.subj-row {
+  background: rgba(9, 20, 36, 0.46) !important;
+  border: 2px solid rgba(230, 247, 255, 0.25) !important;
+}
+.subj-row:hover { background: rgba(16, 42, 74, 0.68) !important; border-color: var(--aqua) !important; }
+.modal-card { background: rgba(10, 20, 36, 0.88) !important; }
+
+/* Crisp Pixel Typography */
+.brand-title, .hero-title, .pc-title, .sec-title, .adv-hero h1,
+.nav-tab, .brand-mark, .drill-btn, .f-chip, .mode-pill, .timer-chip,
+.btn-check, #btnCheckAns, .pal-head {
+  font-family: var(--px-font) !important;
+  letter-spacing: 0.02em !important;
+}
+.brand-title { font-size: 11px !important; color: var(--cloud) !important; }
+.adv-hero h1 { font-size: clamp(18px, 2.2vw, 24px) !important; line-height: 1.4 !important; color: var(--cloud) !important; }
+.hero-kicker { color: var(--aqua) !important; font-family: var(--px-font) !important; font-size: 9px !important; }
+
+/* Sky-Aqua & Sunlit Cliff-Gold Pixel Controls */
+.brand-mark {
+  background: var(--aqua) !important;
+  color: #082438 !important;
+  border: 2px solid #070d16 !important;
+  box-shadow: inset 2px 2px 0 #dcf5ff, inset -2px -2px 0 var(--aqua-dk) !important;
+}
+.drill-btn.primary, #btnDoableGauntlet, .btn-check, #btnCheckAns, .action-primary {
+  background: var(--aqua) !important;
+  color: #052033 !important;
+  border: 2px solid #070d16 !important;
+  box-shadow: inset 3px 3px 0 #e0f7ff, inset -3px -3px 0 var(--aqua-dk), 0 4px 0 #060a12 !important;
+  font-size: 10.5px !important;
+  text-transform: uppercase;
+}
+.drill-btn.primary:hover, #btnDoableGauntlet:hover, .btn-check:hover, #btnCheckAns:hover {
+  background: #a5e6ff !important;
+  transform: translateY(-1px) !important;
+}
+.drill-btn.primary:active, #btnDoableGauntlet:active, .btn-check:active, #btnCheckAns:active,
+.tb-btn:active, .f-chip:active, .pal-btn:active, .opt-btn:active {
+  transform: translateY(3px) !important;
+  box-shadow: inset 2px 2px 0 var(--aqua-dk), 0 1px 0 #060a12 !important;
+}
+
+.tb-btn, .tb-icon-btn, .sw-pill, .f-chip, .drill-btn {
+  background: var(--panel-2) !important;
+  border: 2px solid #070d16 !important;
+  box-shadow: inset 2px 2px 0 rgba(127,212,245,0.22), inset -2px -2px 0 rgba(6,10,18,0.65), 0 3px 0 #060a12 !important;
+  color: var(--cloud) !important;
+  font-size: 9.5px !important;
+}
+.f-chip.active, .nav-tab.active {
+  background: var(--cliff-gold) !important;
+  color: #241b04 !important;
+  border: 2px solid #070d16 !important;
+  box-shadow: inset 2px 2px 0 #fbf1c7, inset -2px -2px 0 var(--cliff-dk), 0 3px 0 #060a12 !important;
+}
+.mode-pill {
+  background: var(--signal) !important;
+  color: #fff5f5 !important;
+  border: 2px solid #070d16 !important;
+  box-shadow: inset 2px 2px 0 #fca5a5, inset -2px -2px 0 var(--signal-dk) !important;
+}
+.timer-chip {
+  background: rgba(7, 13, 22, 0.92) !important;
+  color: var(--aqua) !important;
+  border: 2px solid var(--aqua-dk) !important;
+}
+
+/* Topbar & Left Rail (Coastal Railway Iron Slate) */
+.adv-topbar {
+  background: rgba(12, 20, 32, 0.94) !important;
+  border-bottom: 3px solid #060a12 !important;
+  box-shadow: inset 0 -2px 0 rgba(127,212,245,0.18) !important;
+}
+@media (min-width: 901px) {
+  .adv-topbar .tb-nav {
+    background: rgba(12, 20, 32, 0.94) !important;
+    border-right: 3px solid #060a12 !important;
+    box-shadow: inset -2px 0 0 rgba(127,212,245,0.15) !important;
+  }
+  .adv-topbar .tb-nav .nav-tab {
+    font-size: 8.5px !important;
+    padding: 12px 4px !important;
+    color: var(--text-2) !important;
+  }
+}
+
+/* Right-Side Railway Signal Hotbar Question Palette */
+#viewArena .arena-palette {
+  background: rgba(16, 28, 44, 0.92) !important;
+  border-left: 3px solid #060a12 !important;
+}
+#viewArena .pal-head {
+  background: #16538e !important;
+  color: var(--cloud) !important;
+  border-bottom: 3px solid #060a12 !important;
+  font-size: 10px !important;
+}
+.pal-btn, .q-pill {
+  border: 2px solid #060a12 !important;
+  font-family: var(--px-font) !important;
+  font-size: 9.5px !important;
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.28), inset -2px -2px 0 rgba(0,0,0,0.35) !important;
+}
+.pal-btn.unseen { background: #3b536e !important; color: var(--cloud) !important; }
+.pal-btn.correct { background: var(--sage) !important; color: #0b1f05 !important; }
+.pal-btn.wrong { background: var(--signal) !important; color: #fff5f5 !important; }
+.pal-btn.revisit { background: var(--cliff-gold) !important; color: #241b04 !important; }
+.pal-btn.current { box-shadow: 0 0 0 3px var(--aqua) !important; }
+
+.subj-row {
+  background: rgba(16, 27, 42, 0.88) !important;
+  border: 2px solid #070d16 !important;
+  box-shadow: inset 2px 2px 0 rgba(127,212,245,0.16), inset -2px -2px 0 rgba(6,10,18,0.65) !important;
+}
+.subj-row:hover { border-color: var(--aqua) !important; background: rgba(24, 42, 66, 0.94) !important; }
+.opt-btn {
+  background: rgba(20, 34, 52, 0.92) !important;
+  border: 2px solid #070d16 !important;
+  box-shadow: inset 2px 2px 0 rgba(127,212,245,0.2), inset -2px -2px 0 rgba(6,10,18,0.65), 0 3px 0 #060a12 !important;
+}
+.opt-btn.selected { background: var(--aqua) !important; color: #052033 !important; }
+.opt-btn.correct { background: var(--sage) !important; color: #0b1f05 !important; }
+.opt-btn.wrong { background: var(--signal) !important; color: #ffffff !important; }

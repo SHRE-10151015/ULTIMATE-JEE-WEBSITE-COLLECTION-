@@ -1,0 +1,186 @@
+/* =========================================================
+   FLAGSHIP LIQUID GLASS FX — Apple/Samsung Grade Visual Layer
+   Applies dynamic specular rims, diagonal sheen reflections,
+   ambient blurred wallpaper backdrops & drifting spark tint!
+   ========================================================= */
+
+/* Ambient studio wallpaper backdrop (deeply blurred + dark-graded for WCAG AA) */
+body[data-fx-studio="qrp"],
+body[data-fx-studio="adv"] {
+  isolation: isolate;
+}
+.fx-bg-layer {
+  position: fixed;
+  inset: -4%;
+  z-index: -3;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) saturate(135%) brightness(0.28) contrast(1.08);
+  transform: scale(1.06);
+  animation: fxBgBreathe 24s ease-in-out infinite alternate;
+}
+@keyframes fxBgBreathe {
+  0%   { transform: scale(1.05) translate3d(0, 0, 0); }
+  100% { transform: scale(1.10) translate3d(-12px, 8px, 0); }
+}
+
+.fx-bg-tint {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+body[data-fx-studio="qrp"] .fx-bg-tint {
+  background:
+    radial-gradient(ellipse 65% 45% at 18% 12%, rgba(230, 0, 35, 0.20), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 88% 85%, rgba(255, 79, 106, 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(12, 10, 12, 0.62) 0%, rgba(10, 10, 12, 0.86) 100%);
+}
+body[data-fx-studio="adv"] .fx-bg-tint {
+  background:
+    radial-gradient(ellipse 65% 45% at 22% 8%, rgba(22, 163, 74, 0.14), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 86% 80%, rgba(245, 158, 11, 0.12), transparent 62%),
+    linear-gradient(180deg, rgba(14, 16, 18, 0.72) 0%, rgba(10, 12, 14, 0.90) 100%);
+}
+
+/* Ambient micro-spark canvas strictly behind app content */
+.fx-flagship-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.65;
+}
+
+/* Click spark dot burst */
+.fx-spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1100;
+  animation: fxSparkFly 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fxSparkFly {
+  0%   { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.15); }
+}
+
+/* APPLE LIQUID GLASS: Specular Rim Lighting + Diagonal Reflection Sweep */
+.bento-card,
+.tele-strip,
+.manifesto,
+.pf-card,
+.pm-card,
+.adv-hero,
+.paper-card,
+.stat-cell,
+.an-card,
+.hero-panel,
+.kpi-card {
+  position: relative;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.24s ease,
+              box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Crisp top-left specular bevel rim */
+.adv-hero::before,
+.paper-card::before,
+.hero-panel::before,
+.kpi-card::before,
+.pm-card::before,
+.manifesto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.06) 35%,
+    transparent 62%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Sweeping diagonal reflection sheen on hover */
+.bento-card,
+.paper-card,
+.pf-art-card,
+.kpi-card {
+  overflow: hidden;
+}
+.paper-card::after,
+.pf-art-card::after,
+.kpi-card::after {
+  content: "";
+  position: absolute;
+  top: -50%; left: -120%;
+  width: 65%; height: 200%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.13) 48%,
+    transparent 76%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 4;
+}
+.paper-card:hover::after,
+.pf-art-card:hover::after,
+.kpi-card:hover::after {
+  left: 145%;
+}
+
+/* Elevated Liquid Glass spring hover on interactive surfaces */
+.paper-card:hover,
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 22px 44px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.pf-pin:hover .pf-card {
+  box-shadow:
+    0 18px 38px -10px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 0 28px -8px rgba(230, 0, 35, 0.38);
+}
+
+/* Subtle glossy button depth */
+.cta-white,
+.pf-sets-btn,
+.pf-save-btn,
+.pm-check-btn,
+#btnDoableGauntlet,
+.btn-check,
+#btnCheckAns {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background 0.18s ease !important;
+}
+.cta-white:active,
+.pf-sets-btn:active,
+.pf-save-btn:active,
+.pm-check-btn:active,
+#btnDoableGauntlet:active,
+.btn-check:active,
+#btnCheckAns:active {
+  transform: scale(0.96) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-bg-layer, .fx-flagship-canvas, .fx-spark { animation: none !important; display: none !important; }
+}

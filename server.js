@@ -1,4 +1,4 @@
-// Zero-dependency local HTTP server for Neha PYQ Studio (fixes YouTube Embed Error 153 on file://)
+// Zero-dependency local HTTP server for JEE Command Hub (5 studios + fixes YouTube Error 153 on file://)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Cache-Control': ext === '.png' ? 'public, max-age=86400' : 'no-cache'
+    'Cache-Control': (ext === '.png' || ext === '.webp' || ext === '.jpg' || ext === '.jpeg') ? 'public, max-age=86400' : 'no-cache'
   });
   fs.createReadStream(fullPath).pipe(res);
 });
@@ -45,7 +45,7 @@ const openBrowser = (url) => {
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
     const url = `http://${HOST}:${PORT}`;
-    console.log(`Neha PYQ Studio is already running at ${url}`);
+    console.log(`JEE Command Hub is already running at ${url}`);
     openBrowser(url);
     setTimeout(() => process.exit(0), 400);
     return;
@@ -56,7 +56,8 @@ server.on('error', (err) => {
 
 server.listen(PORT, HOST, () => {
   const url = `http://${HOST}:${PORT}`;
-  console.log(`Neha PYQ Studio running at ${url}`);
+  console.log(`JEE Command Hub running at ${url}`);
+  console.log('5 studios ready: / (Hub) | /maths.html | /hwt/ | /chem/ | /qrp/ | /adv/');
   console.log('Keep this window open while studying (close it to stop).');
   openBrowser(url);
 });

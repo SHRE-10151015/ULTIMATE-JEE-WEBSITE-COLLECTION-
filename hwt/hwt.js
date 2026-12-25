@@ -120,7 +120,7 @@
     $('shutterStamp').textContent = 'Σ NEHA PYQ · 643 Qs';
     ov.classList.remove('opening');
     ov.classList.add('to-neha', 'active', 'closing');
-    setTimeout(() => { window.location.href = '../index.html'; }, 380);
+    setTimeout(() => { window.location.href = '../maths.html'; }, 380);
   }
 
   // ---------- SOUND FX (SUBTLE WEB AUDIO) ----------
